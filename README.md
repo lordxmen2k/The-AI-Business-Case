@@ -4,7 +4,7 @@
 
 DOI: [10.5281/zenodo.25840844](https://doi.org/10.5281/zenodo.25840844)
 
-Status as of 31 December 2026: **research phase**. The evidence base is being assembled through a structured deep-research run; the manuscript has not been drafted. The research report will live in `research/`.
+Status as of 31 December 2026: **research phase**. The evidence base is being assembled through a structured deep-research run; the manuscript has not been drafted. The research report will live in `research/ (including deep_research_2026-12-31.md, the evidence base)`.
 
 ## What this book is for
 
