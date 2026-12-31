@@ -37,19 +37,7 @@ figures and twenty tables.
 
 ## Description
 
-Most organisations now use AI and most still cannot show what it returned.
-Nearly six in ten large firms report AI costs above expectations; only about a
-third attribute any EBIT impact to AI; and the tools that would settle the
-question (unit costs, a baseline, attribution, payback) are rarely in place.
-This book is a handbook for the people who have to answer the question anyway:
-executives, finance teams and the engineering leaders who report to them. It
-treats the AI business case as a decision under uncertainty rather than a
-technology showcase, and it supplies the instruments: cost models, outcome
-metrics, causal measurement, build-versus-buy arithmetic and a workbook of seven
-runnable scripts that measure AI impact inside a real business. It is designed
-as a brochure and handbook in one, with photorealistic plates of the places
-where these decisions are made, figures that can be checked, and one business
-case worked from baseline to stop clause.
+Most organisations now use AI and most still cannot show what it returned. Nearly six in ten large firms report AI costs above expectations, only about a third attribute any EBIT impact to AI, and the instruments that would settle the question — unit costs, a baseline, attribution, payback — are rarely in place. This book is a handbook for the people who have to answer the question anyway: executives, finance teams and the engineering leaders who report to them. It treats the AI business case as a decision under uncertainty rather than a technology showcase, and it supplies the **instruments**: five cost lines, cost per successful outcome, baselines and the counterfactual, holdouts and difference-in-differences, the two ledgers, build-versus-buy arithmetic, six gates, a one-page board paper and an enforceable stop clause. **The difference AI makes is measurable, but rarely measured — and the discipline of measuring it is teachable.** It is a brochure and a handbook in one: photorealistic plates of the offices and boardrooms where these decisions are taken, seven computed figures, a 90-source evidence base with its conflicts kept open, and a workbook of seven runnable scripts that measure AI impact inside a business. One case is worked end to end, from baseline to stop clause.
 
 ## Keywords (generic, 10)
 
