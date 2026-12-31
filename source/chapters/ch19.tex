@@ -1,0 +1,176 @@
+% =====================================================================
+%  Chapter 19 -- Part VII: one case end to end
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/cover_back_plate.jpg}
+\renewcommand{\partintro}{One case, from the baseline\idx{Baseline} to the signature, with the scripts run in front of the reader. This part is the rehearsal for the paper the reader has to write.}
+\clearpage
+\part{One Business Case, End to End}
+
+\chapter{The Invoice-Query Desk}
+\label{ch:worked}
+
+The case is a service-desk assistant for invoice queries at a mid-sized enterprise. The
+workflow is frequent, exposed and measurable, which is why it is a reasonable candidate;
+the numbers below are the workbook's, scaled to a firm that answers 52,000 invoice
+queries a year. The assistant is bought as a service with some build work around it,
+not built from a model; the question is not whether to build the model but whether the
+outcome is cheaper than the desk.
+
+\section{Step one: the question and the baseline}
+
+The first statement is the outcome: an invoice query\idx{Invoice query} is resolved when the customer gets
+an answer they accept, in one contact, without escalation. In the baseline, the desk
+takes nine minutes of loaded time at \$55 an hour and resolves 90 per cent of queries on
+that definition. The manual cost per successful outcome\idx{Cost per successful outcome} is therefore
+\$9.00 / 0.90 = \$9.17. At 52,000 queries a year the manual cost of success is
+\$476,840. Those three numbers --- nine minutes, \$55, 90 per cent --- were recorded
+for four weeks in the baseline file before the assistant was announced.
+
+\section{Step two: the unit economics}
+
+The request log records 209 invoice queries processed in the pilot\idx{Pilot} month, 110 on the mid
+tier and 99 on the light tier. The mid tier resolves 96.4 per cent of cases at \$2.06 per
+case and \$2.14 per successful outcome; the light tier resolves 90.9 per cent at \$2.13
+per case and \$2.34 per success. The assistant is priced at the mid tier. Tokens are 0.3
+per cent of run cost in this workflow; the review line is 99.7 per cent. The saving per
+successful outcome is \$7.03, from \$9.17 to \$2.14.
+
+The published range for token\idx{Token} share is not contradicted by the workbook: the range is
+for agentic workflows with long context, and the invoice query is short. In the same
+workbook, contract review at long context has a 12.9 per cent token share. The cost
+line that matters for this case is review, and the review is what the case will have to
+staff.
+
+\section{Step three: the effect against a comparison}
+
+The six-week holdout\idx{Holdout}, 2,628 cases per arm, raised resolution from 74.12 to 80.33 per
+cent, a lift of 6.20 points with a 95 per cent interval from 3.94 to 8.46 and a minimum
+detectable effect of 3.23 points. Mean handle time fell 0.99 minutes. The eight-site
+panel, four periods and four treated sites, produced a difference-in-differences\idx{Difference-in-differences}
+estimate of 7.2 points with a pre-trend\idx{Pre-trend} gap of $-0.4$ points. Both designs are level 4:
+the comparison is contemporaneous or parallel, and the interval excludes zero. Neither
+was registered under a level 5 protocol, so the case claims level 4 and says so.
+
+The holdout's outcome is the desk's resolution rate and the unit ledger\idx{Ledger}'s outcome is the
+invoice-query acceptance rate. They are different denominators on different samples, and
+the board paper\idx{Board paper} presents them as two pieces of evidence rather than one average. That
+is the discipline of Chapter 8 applied to the case: do not blend a resolution rate and
+a cost per case into a single index.
+
+\section{Step four: the conversion}
+
+The redeployment ledger takes the saved hours at the invoice-query desk over four
+quarters. Verification and rework consume 35 per cent of observed hours; the share
+actually redeployed rises from 12 to 40 per cent. Observed time at the loaded rate is
+\$459,940 over the year; booked cash after verification and redeployment is \$81,047, or
+17.6 per cent of the observed value. The case uses the booked figure, not the observed
+one. The remaining 82 per cent is capacity the organisation has not yet turned into a
+budget or a revenue line, and the board paper says so.
+
+\section{Step five: the cash profile}
+
+The three-year case has \$165,000 of build and \$55,000 of change in year zero, \$48,000
+a year of subscription, and adoption rising from 35 to 68 to 80 per cent against a
+volume of 52,000, 60,000 and 64,000 queries. Realisation rises from 0.78 to 1.00. The
+gross benefit is \$99,798 in year one, \$272,483 in year two and \$359,936 in year three;
+the net cash is \$51,798, \$224,483 and \$311,936 after the subscription. The net present
+value at 10 per cent is \$246,974, the three-year return on investment is 101.2 per cent
+and payback\idx{Payback} is 1.75 years. The audit-haircut\idx{Haircut} case still has a positive net present value\idx{Net present value}
+of \$159,023. The sensitivity\idx{Sensitivity} grid turns negative only when the realisation factor\idx{Realisation factor} is
+near 0.70 and adoption is at or below 60 per cent of plan.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_cash.pdf}
+\caption{The three-year cash profile. The bars are net cash by year; the line is
+cumulative. Payback is 1.75 years. Generated by the three-year model from the
+workbook's case inputs.}
+\label{fig:cash}
+\end{figure}
+
+\section{Step six: the decision under uncertainty}
+
+\file{decide.py} draws 10,000 cases around the same inputs. The probability of a
+positive net present value is 99.6 per cent, with a 10th to 90th percentile band from
+\$107,619 to \$357,936 and a mean of \$230,629. The probability of a payback within one
+year is 0.0 per cent. The break-evens are \$6.21 of baseline cost per successful
+outcome, \$411,974 of build cost, 58 per cent of planned adoption and a realisation
+factor of 0.58. The script's read is ``GO, with a stop clause\idx{Stop clause} and a priced exit'',
+followed by the warning that the twelve-month hurdle\idx{Hurdle rate} cannot be met and should be
+negotiated rather than forecasted.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_npv.pdf}
+\caption{The distribution of net present value across 10,000 draws. The whole
+distribution is above zero at the base assumptions; the percentile band is the range a
+committee should quote.}
+\label{fig:npv}
+\end{figure}
+
+\section{Step seven: the board paper}
+
+The paper below is the whole case in one page. It is the artifact Chapter 16 asks for,
+filled with the numbers computed in this chapter and the limits found in the previous
+ones.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{1.02in}Y}
+\toprule
+\thd{Section} & \thd{Content} \\
+\midrule
+Recommendation & Go, staged over three years, with a stop clause and a priced exit. Initial
+commitment \$220,000. \\
+Decision asked & \$220,000 in year zero; \$48,000 a year of subscription; a named owner and a
+review at month six. \\
+Evidence level & Level 4: holdout lift +6.20 points (95\% CI 3.94--8.46); DiD +7.2 points
+(pre-trend $-0.4$). No level 5 protocol. \\
+Baseline & Nine minutes at \$55 an hour, 90\% first-contact success, \$9.17 per successful
+outcome; 52,000 cases a year. \\
+Unit economics\idx{Unit economics} & Mid tier: \$2.14 per successful outcome, saving \$7.03; tokens 0.3\% of
+run cost, review 99.7\%. \\
+Cash profile & NPV \$246,974 at 10\%; ROI\idx{ROI} 101.2\%; payback 1.75 years; audit haircut NPV
+\$159,023; sensitivity negative only near j = 0.70 and adoption 60\% of plan. \\
+Risk & Review capacity; adoption slower than plan; baseline erosion; model retirement;
+exit cost. Mitigation: staged rollout, portable contract, monthly unit ledger. \\
+Stop or scale & Stop or redesign if the holdout lower bound falls to zero, cost per outcome
+stays above baseline for two months, adoption is below 58\% of plan at month six, or the
+realisation factor falls below 0.58. \\
+Owner & Operations director, with a finance co-owner for the two ledgers. Review at month
+six; report in the format of Chapter 11. \\
+\bottomrule
+\end{tabularx}
+\caption{The one-page board paper for the worked case.}
+\label{tab:boardpaper}
+\end{table}
+
+\section{What would change the answer}
+
+Four movements reverse the recommendation. The baseline cost per successful outcome
+could fall from \$9.17 to below \$6.21, which would happen if the manual process were
+re-engineered before the assistant was deployed. The build cost could rise above
+\$411,974, which would happen if the integration were larger than the estimate. Adoption
+could fall below 58 per cent of plan at month six, which would happen if the desk did
+not use the tool. The realisation factor could fall below 0.58, which would happen if
+the quality or the review load made the apparent saving disappear. Each of those is a
+named condition with a date in the stop clause, not a surprise at the end of the year.
+
+The case passes the six gates\idx{Six gates}. It fails the twelve-month hurdle, and the paper says so.
+It is a go because the evidence is level 4, the cash is positive under a reasonable
+range, the stop clause is enforceable and the exit is priced. A different committee
+with a different hurdle might decide to run a smaller pilot first; the same arithmetic
+would support that decision too. That is what the method is for: it does not decide
+for the committee, it makes the committee's decision legible.
+
+\begin{keytakeaways}
+\item The baseline is three numbers; the outcome definition is one sentence.
+\item The unit ledger and the holdout have different denominators; report both.
+\item Use booked cash, not observed time; the gap is the conversion.
+\item Quote the distribution and the break-evens, not only the base case.
+\item A go with a stop clause and a priced exit is the strongest decision the evidence
+supports.
+\end{keytakeaways}
+
+\clearpage

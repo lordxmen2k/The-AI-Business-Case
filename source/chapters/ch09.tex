@@ -1,0 +1,123 @@
+% =====================================================================
+%  Chapter 9 -- Conversion
+% =====================================================================
+\chapter{Conversion: Time Saved Is Not Money Saved}
+\label{ch:conversion}
+
+The efficiency gain is where almost every AI case stops. A team reports that a task
+that took an hour now takes twenty minutes; the saving is multiplied by a loaded rate;
+and a number with a currency symbol enters the business case. The number is not
+dishonest, but it is not money. It is capacity, and capacity is only worth cash if it
+is redeployed or removed from a budget.
+
+The Tokenomics\idx{Tokenomics} Foundation's work on realised value states the rule plainly: time saved
+that is not redeployed nets to zero \src{62}. Its release candidate distinguishes a
+value claim from a return on investment and proposes a chain of observe, net, convert
+and book. Its draft VEST schema goes further, requiring that booked value be attested
+by a role different from the one that claims it \src{63}. The chain is the most useful
+management tool in this book after the cost ledger\idx{Ledger} itself, because it turns a vague
+saving into four separate claims, each of which can be checked.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.58in}P{1.42in}Y}
+\toprule
+\thd{Step} & \thd{Question} & \thd{What counts, and what does not} \\
+\midrule
+Observe & How many hours were released, where, for whom? & Measured time on real
+tasks, not a survey; observed hours are capacity, not cash \\
+Net & What survives verification and rework? & Subtract correction time, rework,
+review and escalation; the net is the only basis for value \\
+Convert & Was the net time redeployed, or a budget line removed? & A named team, a
+named role, a budget reduction or a revenue line; unspent slack does not count \\
+Book & Who signs that the value arrived? & A finance owner different from the
+claimant; dated; reconciled to the ledger \\
+\bottomrule
+\end{tabularx}
+\caption{The observe, net, convert, book chain \src{62}. Each step has a different
+owners; none can be skipped.}
+\label{tab:conversion}
+\end{table}
+
+\section{The two ledgers}
+
+DORA\idx{DORA}'s 2026 report uses the same discipline at firm scale. It separates the first-year
+investment from the first-year return and adds payback\idx{Payback} and scenario analysis, which is
+the form finance functions recognise \src{22}. In its worked example, \$8.4 million of
+investment against \$11.6 million of return produces a 39 per cent first-year return.
+The arithmetic is simple; the discipline is in keeping the two ledgers apart. An
+invoice for tokens\idx{Token} belongs to the investment ledger. A reduced headcount in the
+service centre belongs to the return ledger. A dashboard that mixes them can make the
+investment disappear into an operating account and the return appear as a percentage
+of nothing.
+
+In practice the investment ledger carries the build, integration, subscription,
+change programme, oversight and contingency. It has a start date and a currency. The
+return ledger carries the cost avoided, the hours converted, the revenue gained and
+the risk reduced, each with an owner, a date and a level of evidence. The two ledgers
+are reconciled at the level of the case, not the level of the invoice; the two-ledger
+paper of November 2026 makes the same argument for transaction-grain accounting across
+clouds, models and systems of record \src{56}.
+
+\section{The hurdle that does not match the benefit}
+
+Forrester reports that 45 per cent of AI decision-makers require a positive return
+within a year to judge an investment a success \src{7}. Deloitte's evidence puts
+typical payback at two to four years, with 6 per cent of organisations reporting
+payback within a year and 13 per cent among the most successful \src{33}. Both
+numbers are in the 2026 record and they describe the same project from two sides: a
+pilot\idx{Pilot} designed to satisfy a twelve-month hurdle\idx{Hurdle rate} and a benefit stream that arrives in
+year three are one project in two documents.
+
+The resolution is not to bend the forecast until it satisfies the hurdle. It is to
+negotiate the hurdle explicitly. A capped pilot with a stop date and a defined
+transition to scale lets an organisation buy the information it needs in the first year
+without pretending the full return has arrived. The business case then states both
+numbers on the same page: the payback the evidence supports, and the hurdle the
+organisation enforces. If the second is shorter than the first, the paper says so and
+proposes a staged commitment; if the two cannot be reconciled, the honest decision is
+to stop, and the stop clause\idx{Stop clause} is the next chapter's subject.
+
+\section{What the workbook shows}
+
+The redeployment ledger in the workbook takes one desk and four quarters of observed
+saved hours. It assumes that verification and rework consume 35 per cent of the
+observed hours before any value is booked; a reader can change the assumption and see
+the answer move. The saved hours rise from 1,620 in the first quarter to 2,290 in the
+fourth, and the share actually redeployed rises from 12 to 40 per cent. The booked cash
+rises from \$7,329 to \$34,533, and the cumulative total after four quarters is
+\$81,047 against \$459,940 of observed time at the loaded rate. The conversion of
+observed value to booked cash is 17.6 per cent.
+
+The difference is not a modelling error. It is the gap between a team that has more
+capacity and a budget that is smaller. Until somebody redeploys the capacity or removes
+the line, the saving is a story. The ledger prints both columns so that nobody can
+confuse them.
+
+\listingrange{LISTING 9.1a}{code/redeploy.py}{listings/redeploy.py}{1}{27}
+\listingrange{LISTING 9.1b}{code/redeploy.py}{listings/redeploy.py}{28}{51}
+
+\transcriptfile{TRANSCRIPT 9.1}{redeploy.txt}{listings/output/redeploy.txt}
+
+\begin{keybox}{Questions a finance owner should ask}
+\small
+\begin{enumerate}
+\item Is the observed time measured or self-reported? On what sample?
+\item What share was consumed by verification and rework, and who measured it?
+\item Was the time redeployed, a budget reduced, or revenue gained? Name the line.
+\item Who attests the value, and are they different from the team that claims it?
+\item What is the date on which this claim turns into a stop if the conversion has
+not happened?
+\end{enumerate}
+\end{keybox}
+
+\begin{takeaway}{The conversion rule}
+A saving is not a return until a second person, with financial authority, can point to
+the line in the ledger where it arrived. Everything before that is capacity.
+\end{takeaway}
+
+Part IV turns the rules into instruments: baselines, holdouts, difference-in-
+differences, the two ledgers and the scripts that compute them.
+
+\clearpage

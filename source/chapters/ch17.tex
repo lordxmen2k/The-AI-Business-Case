@@ -1,0 +1,113 @@
+% =====================================================================
+%  Chapter 17 -- Part VI: Klarna, IKEA and the 2x mandate
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/plate_skyline.jpg}
+\renewcommand{\partintro}{Three cases and one capital cycle. The cases show the mechanism in the ordinary life of a firm; the cycle shows why the decision will not wait for the macro question to be settled.}
+\clearpage
+\part{Cases and Context}
+
+\chapter{Three Cases: Klarna, IKEA, and the 2x Mandate}
+\label{ch:cases}
+
+The evidence of the earlier parts is statistical. The three cases in this chapter are
+not; each is a single organisation making a decision with the metrics it had. They are
+included because the statistics describe a population and the cases show the mechanism
+by which a population gets its result. Each case is an instance of a metric choosing
+the behaviour, and of a second metric being needed to see what the first one missed.
+
+\section{Klarna: the metric that optimised the wrong objective}
+
+In February 2024 Klarna\idx{Klarna} announced that its AI assistant had handled 2.3 million
+conversations in its first month, two-thirds of customer service chats, doing work
+equivalent to 700 full-time agents, resolving issues in under two minutes instead of
+11, and improving profit by an estimated \$40 million that year \src{72}. The numbers
+were extraordinary and they were reported with a denominator of conversations. In May
+2025 the chief executive told Bloomberg that cost had weighed too heavily in how
+customer service was organised and that the result was lower quality; the company
+began recruiting remote agents again in a dual-track approach, AI for scale and people
+for quality \src{72}.
+
+The lesson is not that the assistant failed. It is that a cost-per-conversation metric
+optimised the wrong objective. A conversation is over when the bot stops; an issue is
+resolved when the customer stops coming back. The first metric rewards containment,
+which is cheap; the second includes repeat contacts, escalations, quality and churn,
+which are not. The company's own correction names the missing denominator: the
+customer experience, and the cost of getting it right the second time.
+
+\section{IKEA: containment up, and the repeats with it}
+
+The IKEA\idx{IKEA} voicebot A/B test is the cleanest evidence in the case set because it was a
+controlled comparison in production. Over two weeks in three markets, the agentic
+design was compared with the flow-based design. Containment rose 148 per cent; repeat
+contacts within 30 minutes rose 20 per cent; median interaction length rose 67 per
+cent; backend response time rose 110 per cent; and model cost per conversation rose
+1.8 times \src{19}.
+
+Each of those numbers changes the meaning of the others. A containment rise of 148
+per cent is a triumph if the contained conversations stayed resolved. A repeat-contact
+rise of 20 per cent says some of them did not. A 67 per cent longer interaction says
+the bot is doing more work per contact, and a 110 per cent slower backend says the
+surrounding systems are doing more too. The correct metric is the cost per resolved
+contact within a stated window, counting model, backend, review and repeats. On that
+metric the agentic design may still win; the point is that the experiment, not the
+headline, decides.
+
+\section{The 2x mandate: throughput up, review doubled}
+
+The enterprise mandate study is the best-instrumented case of the three: 802
+developers, 196,212 pull requests, January 2024 to April 2026. Throughput reached 2.09
+times the pre-mandate baseline\idx{Baseline} in the tenth month; a developer who began using AI
+produced about a 12 per cent lift; and review load per reviewer doubled \src{20}.
+Automated review overtook human review in coverage within months, and the human load
+still grew. The study's title is the finding: AI writes faster than humans can review.
+
+The mandate case connects directly to DORA\idx{DORA}'s evidence. DORA 2024 associated a 25 per
+cent increase in AI adoption with lower documentation quality and slightly lower
+delivery throughput\idx{Throughput} \src{21}; DORA 2026 describes the J-curve, the verification tax
+and the dip before the gain \src{22}. The mandate's throughput number is real, and it
+is only the first half of the ledger\idx{Ledger}. The second half is the review queue, which shows
+up as cost, as delay, or as defects if it is not staffed.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.68in}P{1.28in}YP{0.55in}}
+\toprule
+\thd{Case} & \thd{What was measured} & \thd{What the metric missed} & \thd{Level} \\
+\midrule
+Klarna & conversations handled, resolution time, profit estimate & repeat contacts,
+quality, churn; the customer's second attempt & 3 \\
+IKEA & A/B in production: containment, repeats, interaction length, backend, model cost
+& cost per resolved contact within a window & 4 \\
+2\,$\times$ mandate & throughput, adoption, review load per reviewer & review capacity\idx{Review capacity} as
+a cost line; defect cost & 3--4 \\
+\bottomrule
+\end{tabularx}
+\caption{Three cases, three metrics and what each missed. The case levels differ; the
+lesson does not.}
+\label{tab:cases}
+\end{table}
+
+\section{What the three share}
+
+All three cases are stories about a metric. Klarna measured conversations and got
+containment; IKEA measured containment and saw repeats; the mandate measured
+throughput and found review. In each case the first metric was not false. It was
+incomplete. The second metric, added after the first result, changed the decision.
+
+That is the practical argument for the unit ledger of Chapter 6 and the conversion
+ledger of Chapter 9. A dashboard with one number will be optimised until the number
+moves, and the number will move in the direction the dashboard can see. A ledger with
+two or three numbers --- cost per successful outcome\idx{Cost per successful outcome}, repeat rate, review minutes ---
+is harder to game because the numbers pull against each other. The cases are not
+arguments against AI. They are arguments for measuring the outcome the customer
+experiences, not the event the system completes.
+
+\begin{keybox}{The case test}
+\small
+If this project succeeds on its own headline metric, what would a customer, a
+reviewer or a finance owner notice next? Add that as a second metric before launch;
+if the second metric is not measurable, the first one is not a business case.
+\end{keybox}
+
+\clearpage

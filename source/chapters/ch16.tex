@@ -1,0 +1,132 @@
+% =====================================================================
+%  Chapter 16 -- The board paper and the stop clause
+% =====================================================================
+\chapter{The Board Paper and the Stop Clause}
+\label{ch:boardpaper}
+
+A board paper\idx{Board paper} is not a report. It is a decision document with a recommendation at
+the top, the evidence behind it, the risks beside it and the conditions under which
+the decision reverses. Most AI papers fail this test in the same way: they begin with
+the technology, end with a request, and leave the committee to infer the decision and
+the stopping rule.
+
+The one-page structure below fits a 6 by 9 page and forces every discipline of the
+previous chapters into a single view.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{1.00in}Y}
+\toprule
+\thd{Section} & \thd{What it contains} \\
+\midrule
+Recommendation & one sentence: go, stage, hold or stop, and the amount requested \\
+Decision asked & the authority sought, the term, the budget holder and the date \\
+Evidence level & the highest level reached, the comparison and its interval or limit \\
+Baseline & manual cost per successful outcome\idx{Cost per successful outcome}, volume, period and definition \\
+Unit economics\idx{Unit economics} & AI cost per successful outcome, saving, and the five cost lines \\
+Cash profile & investment, return by year, NPV\idx{Net present value}, payback\idx{Payback} against the actual hurdle\idx{Hurdle rate} \\
+Risk & top three risks, their mitigation, and the cost of the worst case \\
+Stop or scale & the conditions and dates on which the answer becomes no \\
+Owner and review & one accountable owner, the review date and the report format \\
+\bottomrule
+\end{tabularx}
+\caption{The one-page board paper. If a section is empty, the paper is not ready.}
+\label{tab:boardtemplate}
+\end{table}
+
+\section{Ownership is the strongest correlate in the data}
+
+The Tokenomics\idx{Tokenomics} survey of 472 responses found that 88 per cent had defined ownership
+of AI economics, and that organisations with a defined owner were 3.7 times more
+likely to show value to the finance function; the authors label the finding a
+correlation \src{59}. Gartner\idx{Gartner} finds that 31 per cent of organisations have criteria
+for not taking a pilot\idx{Pilot} forward, and that the best performers are 2.3 times more likely
+to have them; this is an association rather than proof of cause, but a plausible one
+\src{5}. EY reports that 98 per cent of large United States firms have formal AI
+governance policies while 47 per cent have skipped the governance process for an
+urgent deployment \src{43}. KPMG finds only 12 per cent consistently assessing AI
+value against cost across the organisation \src{57}.
+
+Read together, the four findings describe a familiar pattern. The policies exist, the
+owners are named, the assessment is missing. A stop clause\idx{Stop clause} without an owner and a date
+is a wish. The clause has to name the person who will enforce it and the meeting at
+which the number will be read.
+
+\section{Writing a stop clause that can be enforced}
+
+A good stop clause has four properties. It is measurable from data that will exist. It
+has a date. It has an owner. And it is signed before the project begins, not negotiated
+when the result is known.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{1.30in}P{1.18in}Y}
+\toprule
+\thd{Stop condition} & \thd{When it is read} & \thd{What happens} \\
+\midrule
+Holdout lower bound $\leq 0$ & end of the fixed pilot & stop or redesign the workflow;
+do not scale \\
+Cost per successful outcome above baseline\idx{Baseline} for two months & monthly unit ledger\idx{Ledger} & pause
+new rollout; review the workflow \\
+Adoption below 58\% of plan at month six & monthly adoption report & stop the scale
+phase; reclaim seats \\
+Realisation factor below 0.58 & quarterly return ledger & re-underwrite the case; reduce
+commitment \\
+Cost per successful outcome above \$4.00 & monthly unit ledger & escalate to the
+finance owner; cap spend \\
+Data access not delivered by the agreed date & programme review & stop; the build cannot
+be evaluated \\
+Model retired or price rise above 25\% & contract review & trigger exit clause; move to
+the portable path \\
+Security incident above the agreed severity & immediate & suspend; notify; review
+before restart \\
+\bottomrule
+\end{tabularx}
+\caption{Stop clauses that can be enforced. Each is computable from the workbook's
+ledgers and owned by a named role.}
+\label{tab:stopclauses}
+\end{table}
+
+\section{The decision under uncertainty}
+
+The workbook's \file{decide.py} turns the assumptions into a distribution and reports
+the probability that net present value is positive. It draws 10,000 three-year cases
+from the ranges around volume, adoption, realisation, baseline cost, AI cost, build
+cost, change cost, subscription and discount rate\idx{Discount rate}, applies a 15 per cent chance that
+the benefit is haircut\idx{Haircut} in audit, and records the distribution. The output for the
+worked case is below.
+
+\listingrange{LISTING 16.1a}{code/decide.py}{listings/decide.py}{1}{45}
+\listingrange{LISTING 16.1b}{code/decide.py}{listings/decide.py}{46}{90}
+\listingrange{LISTING 16.1c}{code/decide.py}{listings/decide.py}{91}{134}
+\transcriptfile{TRANSCRIPT 16.1}{decide.txt}{listings/output/decide.txt}
+
+Five numbers in the transcript carry the decision. The base-case net present value is
+\$246,974 at a 10 per cent discount rate. The distribution has a mean of \$230,629 and
+a 10th to 90th percentile band from \$107,619 to \$357,936. The probability of a
+positive net present value is 99.6 per cent. The probability of a payback within one
+year is 0.0 per cent, because the expected payback is about two years. The break-even
+values say how far the assumptions can move: the baseline cost per successful outcome
+could fall from \$9.17 to \$6.21 before the case turns negative; the build cost could
+rise to \$411,974; adoption could fall to 58 per cent of plan; the realisation factor\idx{Realisation factor}
+could fall to 0.58.
+
+The script's recommendation is ``GO, with a stop clause and a priced exit'', followed
+by the sentence that matters more: the probability of meeting a twelve-month payback
+is zero, so negotiate the hurdle, not the forecast. A committee that reads only the
+99.6 per cent will approve the project and set a hurdle it cannot meet. A committee
+that reads both numbers will approve a staged commitment with a review date, which is
+the form the evidence supports.
+
+\begin{takeaway}{One page, one recommendation, one date}
+The board paper should be readable in five minutes and should make one recommendation,
+ask for one decision, and name one date on which the answer reverses. Everything else
+is appendix.
+\end{takeaway}
+
+The next part holds the cases that show the mechanism and the capital cycle that sets
+the terms on which every firm decides.
+
+\clearpage

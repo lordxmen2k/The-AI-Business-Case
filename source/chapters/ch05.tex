@@ -1,0 +1,158 @@
+% =====================================================================
+%  Chapter 5 -- The billing shift
+% =====================================================================
+\chapter{The Billing Shift}
+\label{ch:billing}
+
+Between January and November 2026, list prices for model output on Anthropic's price
+list ranged from \$0.50 to \$50 per million tokens\idx{Token} \src{34}. Google's Gemini list
+ranged from \$2.50 to \$9 per million tokens, with one model scheduled to rise from
+\$3.75 to \$7.50 on 1 January 2027 \src{35}. McKinsey's guide to agent economics quoted
+\$5 per million input tokens and \$30 per million output tokens for a frontier model
+in July 2026, against \$0.20 and \$1.25 for a lightweight model \src{36}. Epoch AI's
+estimate, reported in the State of AI Report 2026, put the decline in the cost of
+reaching a fixed benchmark score at about 47 per cent per quarter since 2023
+\src{37}. The direction is unambiguous: capability per dollar is rising fast.
+
+Spend moved the other way. Menlo Ventures estimates United States enterprise
+generative-AI spend at \$177 billion in 2026, up from \$33 billion in 2025. Reported
+spend averaged 4.7 times 2025 levels against a planned 1.9 times. Frontier models took
+63 per cent of spend and 42 per cent of tokens; open-weight models took 19 per cent of
+tokens and 4 per cent of dollars; coding reached \$34 billion, up 7.7 times \src{39}.
+Falling unit price and rising total spend are not a contradiction. They describe a
+market in which the price of a unit of capability falls while the number of units, and
+the cost of the human and organisational layer around them, rises faster.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_prices.pdf}
+\caption{The list-price profile used by the workbook, captured 31 December 2026.
+It is an illustrative list-price profile, not a quote; a real contract will differ by
+volume, term and model.}
+\label{fig:prices}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.95in}rrrr}
+\toprule
+\thd{Model tier} & \thd{Input} & \thd{Output} & \thd{Cached input} & \thd{Output/input} \\
+\midrule
+frontier-a & \$5.00 & \$30.00 & \$0.50 & 6.0$\times$ \\
+frontier-b & \$3.00 & \$15.00 & \$0.30 & 5.0$\times$ \\
+mid-c & \$1.00 & \$5.00 & \$0.10 & 5.0$\times$ \\
+light-d & \$0.20 & \$1.25 & \$0.02 & 6.3$\times$ \\
+\bottomrule
+\end{tabularx}
+\caption{The workbook price table, in US dollars per million tokens, as of 31 December
+2026. Source: the workbook price file. A cached input\idx{Cached input} token is billed at a
+fraction of the input rate.}
+\label{tab:prices}
+\end{table}
+
+\section{Usage-based billing and the overrun}
+
+The billing model has moved with the consumption. GitHub Copilot moved to usage-based
+billing on 1 June 2026, with AI credits consumed at published API rates and monthly
+included credits of \$19 for Business and \$39 for Enterprise seats \src{44}. Cursor's
+Teams pricing from the same month introduced a premium seat with five times the
+included usage at three times the price \src{45}. Microsoft announced usage-based
+billing on by default for new Microsoft 365 Copilot Business subscriptions during
+its fiscal third quarter of 2027, with a default spending limit of 4,000 Copilot
+credits per user per month \src{46}.
+
+Overruns followed the pricing change. Pigment's Chief Financial Officer Index found 83
+per cent of finance leaders saying consumption-based AI costs had pushed spending
+above expectations, with a typical overrun of 11 to 25 per cent and 17 per cent
+reporting more than 50 per cent over \src{47}. Capgemini found 59 per cent facing
+significantly higher costs than expected \src{8}. Accenture found that one in three
+organisations had exhausted its annual token budget before the year ended \src{40}.
+At the level of the individual seat, Anthropic's documentation puts Claude Code at
+about \$13 per developer per active day and \$150 to \$250 per developer per month,
+with 90 per cent of users below \$30 per active day \src{48}. At company scale the
+numbers become strategic: Salesforce expected to spend about \$300 million on
+Anthropic tokens in 2026, largely for coding \src{49}, while Uber spent its 2026 AI
+coding budget in four months \src{50}, and Apple cut the daily AI spending allowance
+for some engineers from \$300 to \$200 in October 2026 \src{51}. Gartner\idx{Gartner} predicts
+that by 2030, 80 per cent of organisations with public-facing AI will have experienced
+cost-exhaustion attacks in which malicious actors drive up usage to inflate operating
+costs \src{52}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.80in}P{1.20in}Y}
+\toprule
+\thd{Billing unit} & \thd{What it makes visible} & \thd{What it hides} \\
+\midrule
+Seat & a fixed cost per user; simple budget & whether the seat is used, and how much; access is not adoption \\
+Consumption & usage by key, user or team; a real cost driver & the outcome: a
+conversation, a ticket, a resolved case \\
+Outcome & value: price per resolution, per claim, per booking & the definition of the
+outcome, and who certifies it \\
+\bottomrule
+\end{tabularx}
+\caption{Three billing units. The market is moving from the first to the second; the
+business case needs the third to exist at all.}
+\label{tab:billingunits}
+\end{table}
+
+\section{The plumbing has improved, but the join is still missing}
+
+The FinOps Foundation reports that 98 per cent of its respondents manage AI spend, up
+from 63 per cent in 2025 and 31 per cent in 2024, across 1,192 respondents covering
+more than \$83 billion of annual cloud spend \src{53}. FOCUS 1.4, ratified in June
+2026, added datasets and columns for invoice detail and reconciliation \src{54};
+FOCUS 1.5, ratified on 3 December 2026, adds model and token attributes as recommended
+SKU price detail properties, along with requester attribution\idx{Attribution}, but adds no model or
+token columns to the core cost and usage dataset \src{55}. OpenTelemetry\idx{OpenTelemetry}'s generative-
+AI semantic conventions standardise the meter name \file{gen_ai.client.token.usage},
+the token type attribute \file{gen_ai.token.type}, the request and response model
+attributes, and the operation name, so that application telemetry can be joined to
+cost \src{64}.
+
+The join is the hard part. Billing data arrives at settlement grain, aggregated by SKU
+and charge period; the business question arrives at transaction grain: what did this
+order, claim or case cost in AI? Providers never see the enterprise transaction
+boundary. A November 2026 paper formalises the mismatch and proposes a second ledger\idx{Ledger} at
+transaction grain to bridge it \src{56}. The practical consequence for a reader is
+concrete: the first script in the workbook starts from request-level logs, not from the
+invoice. It cannot reconcile the invoice to the cent; it can answer what one outcome
+cost, which is the question the business case asks.
+
+\section{What a finance team should do about it}
+
+\begin{keybox}{Five moves for the first month}
+\small
+\begin{enumerate}
+\item \textbf{Demand request-level records.} For every call: timestamp, workflow, model,
+input tokens, output tokens, cached tokens, retries, latency, outcome and review
+minutes. Without them there is no unit cost.
+\item \textbf{Bill by key, user and team.} A budget at the gateway is the only control
+that acts before the month closes.
+\item \textbf{Set a budget and a forecast.} A monthly spending limit per team and a
+run-rate forecast, checked weekly (Chapter 13).
+\item \textbf{Join cost to outcome.} One join key (case id or transaction id) is worth
+more than a hundred dashboards at settlement grain.
+\item \textbf{Contract for portability.} Exit clauses, data export, no multi-year lock
+on an interface the supplier can retire.
+\end{enumerate}
+\end{keybox}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_spend.pdf}
+\caption{One month of AI spend across five teams in the workbook ledger. The 30-day
+total is \$83,752 against a \$75,000 budget; one team-day on 13 December is 3.5 times
+that team's median. A spike is a question, not a finding.}
+\label{fig:spend}
+\end{figure}
+
+\begin{takeaway}{The bill is a symptom}
+A rising bill is not proof of waste and a falling unit price is not proof of saving.
+The question is what each unit of spend produced, at what review cost, and whether the
+outcome could have been bought more cheaply another way.
+\end{takeaway}
+
+\clearpage

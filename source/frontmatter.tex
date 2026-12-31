@@ -1,0 +1,270 @@
+% =====================================================================
+%  Front matter: half-title, title, copyright, notice, dedication,
+%  epigraph, contents, figures, tables, preface, how to use.
+% =====================================================================
+
+% ---- Half-title ---------------------------------------------------------
+\pagestyle{plain}
+\clearpage
+\thispagestyle{empty}
+\vspace*{1.15in}
+{\sffamily\fontsize{22}{26}\selectfont\color{txt}\bookTitle\par}
+\vspace{10pt}
+{\sffamily\fontsize{11}{14}\selectfont\color{txtdim}\bookSubtitle\par}
+\vfill
+{\sffamily\small\color{txtdim}\bookAuthor\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}\bookImprint\par}
+\clearpage
+
+% ---- Title page ---------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.58in}
+{\sffamily\fontsize{33}{38}\selectfont\bfseries\color{txt}\raggedright
+\hyphenpenalty=10000\exhyphenpenalty=10000 The AI\\Business Case\par}
+\vspace{12pt}
+{\sffamily\fontsize{12.4}{16}\selectfont\color{accent}Cost, Return, and the Decision to Build\par}
+\vspace{20pt}
+\noindent{\color{accent}\rule{\textwidth}{1.8pt}}\par
+\vspace{16pt}
+{\sffamily\large\color{txt}\bookAuthor\par}
+\vspace{12pt}
+{\sffamily\color{txtdim}\bookImprint, publisher\par}
+\vspace{4pt}
+{\sffamily\color{txtdim}\bookEdition\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Facts current to \bookFactsDate\par}
+\vspace{6pt}
+{\sffamily\small\color{txtdim}
+DOI \bookDOI\par}
+\vfill
+{\sffamily\footnotesize\color{txtdim}
+\url{https://doi.org/\bookDOI}\par}
+\clearpage
+
+% ---- Copyright and notice ----------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{0.55in}
+{\sffamily\bfseries\color{txt}\bookTitle\par}
+{\sffamily\small\color{txtdim}\bookSubtitle\par}
+\vspace{18pt}
+{\sffamily\small\color{txtdim}
+Copyright \bookCopyright\enspace\textperiodcentered\enspace \bookAuthor\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+Published by \bookImprint\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+\bookEdition\enspace\textperiodcentered\enspace Licensed under the \bookLicense\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+DOI \bookDOI\enspace\textperiodcentered\enspace \url{https://doi.org/\bookDOI}\par}
+\vspace{5pt}
+{\sffamily\small\color{txtdim}
+Source, data and code: \url{https://\bookRepository}\par}
+\vspace{18pt}
+\noindent{\color{accentdim}\rule{\textwidth}{0.4pt}}\par\vspace{12pt}
+{\small\color{txtdim}
+Facts in this book are current to \bookFactsDate. Survey editions, price lists and
+regulatory statements change; each figure in the text carries its source number and
+the date of its edition. The evidence register and the workbook data are kept in the
+repository so that a later printing can be checked against the pages that are set.
+\par}
+\vspace{10pt}
+\begin{notice}{What this book is, and what it is not}
+\small
+This is a decision book for people who sign for AI spending. It is not a survey of
+model capability, a vendor guide, or an argument that every organisation should spend
+more or less. It is sponsored by no supplier. Where the evidence conflicts, the
+conflict is shown; where a figure is a forecast, it is labelled a forecast; where a
+claim rests on a small sample, the sample is named.
+
+The workbook in the repository is synthetic. Its data is calibrated to the published
+ranges quoted in the text and does not reproduce any one company. The numbers it
+prints are exact for the data supplied and illustrative for everybody else's.
+\end{notice}
+\clearpage
+
+% ---- Dedication ----------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{2.6in}
+{\sffamily\small\color{txtdim}\itshape
+For the people who have to sign.\par}
+\clearpage
+
+% ---- Epigraph ------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\vspace*{2.4in}
+{\sffamily\fontsize{14}{20}\selectfont\color{txt}\itshape
+A number without a denominator is a mood.\par}
+\vspace{14pt}
+{\ttfamily\footnotesize\color{accentdim}
+--- The AI Business Case\par}
+\clearpage
+
+% ---- Contents, figures, tables ------------------------------------------
+\clearpage
+\thispagestyle{plain}
+\tableofcontents
+\clearpage
+\thispagestyle{plain}
+\listoffigures
+\clearpage
+\thispagestyle{plain}
+\listoftables
+\clearpage
+
+% ---- Preface -------------------------------------------------------------
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+\markboth{Preface}{Preface}
+
+In the space of three years, AI has moved from a line in a research budget to a line in
+a board paper. The line is usually a number. It is often large, it is always round, and
+it rarely survives the first question a finance director asks: compared with what?
+
+The question in this book is the one that arrives at the end of the discussion, when
+the demonstration has finished and someone has to sign. Is the money worth it, and how
+would we know? The short answer is that the question is answerable. It requires a
+baseline taken before launch, the full cost of the outcome rather than the price of a
+token, a comparison rather than a memory, and a ledger that follows the saving until
+it becomes cash. The rest of the book is that method, with the arithmetic shown.
+
+Four findings from the 2026 evidence base shape the argument. First, financial returns
+are real but concentrated. Across independent samples in the United States, Europe and
+China, the share of organisations able to point to a financial result runs from about 5
+per cent to 28 per cent; the share of leaders reporting significant value is in single
+digits in several surveys \src{1}\src{3}\src{4}\src{5}. Second, cost is mostly not the
+token. List prices keep falling while enterprise bills rise several-fold, because review,
+integration, verification and management carry the marginal cost
+\src{36}\src{39}\src{40}. Third, measurement is the binding constraint: fewer than four
+in ten organisations can compute the cost of an outcome even for their largest use case
+\src{40}. Fourth, the macro argument about whether AI will pay for its own capital
+buildout is unresolved, and its resolution does not change the rule a company should
+apply to its own decision.
+
+Those findings point to a specific discipline. A business case is not a forecast of
+capability; it is a claim at a known level of evidence, tested against a counterfactual,
+priced in full, and attached to a decision that has an owner and a date. The book sets
+out the levels, the six gates, the two ledgers and the one baseline that cannot be
+recovered once a pilot has started. It then makes the arithmetic runnable: seven short
+scripts in standard-library Python, a sample dataset, and the printed output of each
+run.
+
+The evidence base is dated 31 December 2026 and runs to ninety numbered sources. Some
+of those sources will age faster than the argument: survey editions will be replaced,
+model price lists change monthly, and two of the predictions cited here carry expiry
+dates in 2027. The conflicts among them are kept in the open rather than smoothed over.
+The book is written to be checked, not believed.
+
+A word on the photographs. They are of the places where AI spending is actually decided:
+the boardroom at dusk, the desk after hours, the operating floor, the workshop where a
+case is assembled. The argument lives in the prose, the numbers in the tables and
+figures, and the photographs in the places. A book for executives should look as if it
+was made for them.
+
+\vspace{6pt}
+{\sffamily\small\color{txtdim}
+G. E. N. Mc K.\\
+\bookFactsDate\par}
+
+\clearpage
+
+% ---- How to use this book -----------------------------------------------
+\chapter*{How to Use This Book}
+\addcontentsline{toc}{chapter}{How to Use This Book}
+\markboth{How to Use This Book}{How to Use This Book}
+
+The book has seven parts and one decision procedure. The procedure has six gates in
+three pairs. Each pair corresponds to a part of the book; the gates are restated as a
+single checklist in Chapter 14 and applied to one case end to end in Chapter 19.
+
+\begin{keybox}{The six gates}
+\small
+\begin{enumerate}
+\item \textbf{Does the problem qualify?} Is the task frequent, exposed to cost or
+revenue, and measurable at the outcome?
+\item \textbf{Is the baseline known?} Is the current cost of the outcome known before
+launch, not reconstructed afterwards?
+\item \textbf{Is the unit economics positive?} Does the full cost per successful
+outcome, including review and rework, fall below the manual baseline?
+\item \textbf{Is the effect real?} Is it measured against a comparison, not a memory or
+a satisfaction survey?
+\item \textbf{Does it convert?} Does the saved time become cash within the hurdle the
+organisation actually enforces?
+\item \textbf{Is the commitment reversible?} Does the build, buy or share choice leave
+an exit that is priced?
+\end{enumerate}
+\end{keybox}
+
+\subsection*{Who should read which part}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{1.05in}Y}
+\toprule
+\thd{Reader} & \thd{Start with} \\
+\midrule
+Board and CEO & Part I, then Chapter 14 and the board paper in Chapter 19. \\
+CFO and finance & Parts II and IV, then Chapter 16 and Part VII. \\
+CIO and CTO & Part III, Chapter 12, Chapter 15 and Part VII. \\
+Head of transformation & The whole book; Chapter 14 is the working checklist. \\
+Analyst or engineer & Part IV first, then run the workbook and read Part VII. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Conventions}
+
+Amounts are in United States dollars unless stated. A \emph{cost per successful
+outcome} is total cost divided by outcomes that meet the stated definition of success;
+a failed or returned case carries the cost of the successes until the failure rate is
+counted. The \emph{baseline} is the cost of the outcome before the AI system existed,
+measured on the same definition. The \emph{level} of a claim is its position on the five-
+level evidence ladder of Chapter 3. Source numbers in square brackets refer to the
+notes and references at the back, which reproduce the 90 numbered sources in the
+research report dated 31 December 2026.
+
+Every table and figure that is computed is generated by a script in the repository from
+the data files named beside it. The scripts print a ledger, not a verdict: the reader
+still has to decide whether the assumptions are honest.
+
+\subsection*{The workbook}
+
+Seven scripts in \file{code/} use only the Python standard library. Each has one job and
+prints its arithmetic.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{1.08in}YP{0.95in}}
+\toprule
+\thd{Script} & \thd{What it computes} & \thd{Chapter} \\
+\midrule
+\file{unit_cost.py} & full cost per successful outcome by workflow and model & 6 \\
+\file{tco.py} & ROI, NPV, payback and sensitivity & 11, 19 \\
+\file{holdout.py} & lift, confidence interval, MDE and read & 12 \\
+\file{did.py} & difference-in-differences and pre-trend check & 12 \\
+\file{redeploy.py} & observe, net, convert, book ledger & 12, 19 \\
+\file{spend_watch.py} & spend by team, burn rate, anomaly flags & 13 \\
+\file{decide.py} & Monte Carlo NPV, break-even, go/hold/stop & 16, 19 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The data, prices, code and printed transcripts live at
+\url{https://\bookRepository}. To reproduce every number printed here, run:
+
+\begin{codeblock}
+cd code
+python3 selftest.py
+sh run_all.sh
+\end{codeblock}
+
+\clearpage

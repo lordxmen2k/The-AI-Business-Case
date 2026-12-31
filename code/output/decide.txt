@@ -1,0 +1,20 @@
+DECISION SIMULATION  (case_inputs.json, 10000 draws, seed 20261231)
+================================================================
+  base-case NPV at 10%   $246,974
+  E[NPV]                 $230,629
+  P10 / P50 / P90        $107,619 / $226,397 / $357,936
+  probability NPV > 0    99.6%
+  probability payback <= 1 year   0.0%
+  probability payback <= 3 years  100.0%
+----------------------------------------------------------------
+BREAK-EVEN (all other inputs at base)
+  baseline cost per successful outcome where NPV = 0   $6.21
+  build cost where NPV = 0                             $411,974
+  adoption multiplier where NPV = 0                    0.58
+  realisation (j) multiplier where NPV = 0             0.58
+----------------------------------------------------------------
+  READ: GO, with a stop clause and a priced exit.
+  The probability of meeting a 12-month payback is 0.0%, against
+  an expected payback of about two years. Negotiate the hurdle,
+  not the forecast.
+================================================================

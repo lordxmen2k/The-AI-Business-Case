@@ -1,0 +1,170 @@
+% =====================================================================
+%  Chapter 4 -- Part II: five cost lines
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/plate_boardroom.jpg}
+\renewcommand{\partintro}{Price per token\idx{Token} is the smallest line in the invoice. This part builds the five-line cost case and shows why bills rise while unit prices fall.}
+\clearpage
+\part{Cost}
+
+\chapter{Five Cost Lines}
+\label{ch:fivecosts}
+
+The finance director sees one invoice from the model provider and a much larger number
+from the payroll system that never carries the word ``AI''. The invoice is the line
+the vendor\idx{Vendor} can quote. The payroll is where the cost of the outcome actually sits. A
+business case built on the invoice will be wrong by roughly one order of magnitude,
+in the direction that makes the project look better than it is.
+
+The 2026 evidence supports a cost structure with five lines. They are not a vendor
+taxonomy; they are the places where money is actually spent in the cases that have
+been audited.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.95in}P{1.28in}Y}
+\toprule
+\thd{Cost line} & \thd{What it contains} & \thd{What the 2026 evidence says} \\
+\midrule
+Model consumption & input and output tokens, cache reads, retries, batch and routing
+& Between a tenth and a quarter of run cost in audited agents; 20--25\% of variable
+run cost for a banking agent and about a quarter of total AI spend in one enterprise
+audit \\
+Human oversight & review of outputs, correction, rework, escalation, quality sampling
+& 70--75\% of variable run cost for the same banking agent; finance teams report 26\%
+of the working week spent verifying or correcting AI output \\
+Harness and integration & retrieval, orchestration, evaluations, guardrails, data
+pipelines, connectors & Not cleanly benchmarked; platform delivery still took about
+44\% of in-house person-days in a 12-project simulation \\
+Change and governance & training, workflow redesign, audit, policy, ownership & 73\%
+of high performers redesigned workflows against about a quarter of others; 47\% of
+large US firms skipped governance for an urgent deployment \\
+Contingency & retries, rework, unused seats, audit remediation, switching cost & The
+line nobody budgets: 59\% faced significantly higher costs than expected and 83\% of
+finance leaders saw consumption costs above expectations \\
+\bottomrule
+\end{tabularx}
+\caption{The five cost lines. The second and fourth are larger than the first in the
+2026 evidence; the fifth is the one that turns a miss into a crisis.}
+\label{tab:fivecosts}
+\end{table}
+
+The sources behind the table are worth naming because they are often quoted against
+each other. McKinsey's guide to agent economics puts human oversight at 70 to 75 per
+cent of variable run cost for a banking customer-service agent and tokens at 20 to 25
+per cent \src{36}. Accenture's account of one enterprise audit puts tokens at about a
+quarter of total AI spend, with the rest in platform, integration and people
+\src{40}. Those two shares are compatible with the workbook on the facing page: the
+token share is not a constant, it is a function of task length and context. For a
+short inquiry it can be a fraction of one per cent; for a long-context review it can
+approach a fifth.
+
+\section{Where the money actually goes}
+
+The workbook in Chapter 6 prices 936 requests across five workflows at the list rates
+of 31 December 2026 and adds the review minutes recorded against each request at the
+loaded rate of the person doing the review. The result is not close. For an invoice
+query, tokens are 0.3 per cent of run cost; for contract review, at long context and a
+frontier model, they are 12.9 per cent. In every workflow the review line is the
+larger one, and in the shortest workflows it is more than 99 per cent.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_costmix.pdf}
+\caption{Model consumption and human review as shares of run cost in the workbook
+ledger\idx{Ledger}, by workflow. The token share rises with context length; it does not become the
+majority in any workflow.}
+\label{fig:costmix}
+\end{figure}
+
+That is the central cost fact of 2026. Inference prices fell by roughly half every few
+quarters; enterprise bills rose several-fold. What grew was the volume consumed at the
+frontier end, and the human and organisational layer around it. The second and fourth
+lines are people and process costs. They do not appear in the vendor's calculator, and
+they are not approved by the same route as the invoice. They show up later as a
+missed saving, a delayed rollout or a review queue that nobody planned for.
+
+\section{The arithmetic of one outcome}
+
+Write the cost of a successful outcome as a ratio rather than a sum, because a failed
+case carries the cost of the successes until the failure rate is counted:
+
+\begin{equation}
+C_{\text{ok}} \;=\; \frac{\text{tokens} + \text{review} + \text{rework} +
+\text{platform} + \text{change} + \text{contingency}}{\text{successful outcomes}}
+\label{eq:costok}
+\end{equation}
+
+Three properties of the ratio matter. First, every term in the numerator is a cost of
+the workflow, not a cost of the model: review minutes are priced at the loaded rate of
+the reviewer, and change is amortised over the useful life of the workflow. Second,
+the denominator is outcomes, not cases; a system that raises success from 86 to 92 per
+cent has changed the cost of a successful outcome even if the invoice does not move.
+Third, the ratio has a distribution. The monthly average is not the number that
+matters; the range and the variance are (Chapter 6).
+
+Table 4.2 shows the arithmetic for the five workbook workflows at their cheapest model
+tier, against the manual baseline\idx{Baseline} measured on the same definition. The gap is large
+and it is not the token price. For contract review, the manual cost of a successful
+outcome is \$78.30 and the AI cost is \$17.36; the saving is \$60.94, of which tokens
+account for about \$2 of a \$17.36 total. For invoice query\idx{Invoice query}, the saving is \$7.03 from a
+manual cost of \$9.17, and tokens are a few cents.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{1.12in}rrrr}
+\toprule
+\thd{Workflow} & \thd{AI cost/ok} & \thd{Manual/ok} & \thd{Saving} & \thd{Ratio} \\
+\midrule
+Code review & \$13.61 & \$49.28 & \$35.67 & 3.6\,$\times$ \\
+Contract review & \$17.36 & \$78.30 & \$60.94 & 4.5\,$\times$ \\
+Invoice query & \$2.14 & \$9.17 & \$7.03 & 4.3\,$\times$ \\
+Report draft & \$22.03 & \$100.00 & \$77.97 & 4.5\,$\times$ \\
+Ticket triage & \$3.81 & \$13.22 & \$9.41 & 3.5\,$\times$ \\
+\bottomrule
+\end{tabularx}
+\caption{Cost per successful outcome at the cheapest model tier in the workbook,
+against the manual baseline on the same definition. Generated by the workbook.}
+\label{tab:costok}
+\end{table}
+
+\section{Why review is a line, not an afterthought}
+
+Review is the price of verification, and verification is where the output of a model
+meets the accountability of an organisation. Three findings make its weight clear.
+Datarails reports that finance teams spend 26 per cent of the working week verifying or
+correcting AI output \src{41}. In the enterprise 2\,$\times$ mandate study, review load
+per reviewer doubled while throughput\idx{Throughput} rose; automated review overtook human review in
+coverage within months, but the human load still grew \src{20}. A study of desk workers
+found that 40 per cent had received AI-generated work that needed redoing in the
+previous month, at just under two hours each time \src{24}. None of those costs appears
+on a token invoice.
+
+There is a second reason to keep review visible. Review capacity is the constraint that
+moves the bottleneck when output rises. At IKEA\idx{IKEA}, containment rose 148 per cent in an
+agentic design, but interactions ran 67 per cent longer and backend response time rose
+110 per cent \src{19}. The system did more work and consumed more of the surrounding
+capacity. A cost case that counts only the model will see a saving; a cost case that
+counts the queue will see where the saving went.
+
+\section{Why contingency is a line}
+
+Contingency is the budget for the assumptions that fail. Retries, rework, unused seats,
+duplicate tools, audit remediation and switching cost are all predictable in
+expectation and unpredicted in practice. Capgemini found 59 per cent of organisations
+facing significantly higher AI costs than expected \src{8}; Pigment found 83 per cent of
+finance leaders saying consumption-based costs had pushed spending above expectations,
+with a typical overrun of 11 to 25 per cent and 17 per cent reporting more than 50 per
+cent \src{47}. A 10 per cent contingency is not pessimism. It is the minimum honest
+number for a first-year projection.
+
+\begin{keytakeaways}
+\item Tokens are one line of five, and usually the smallest.
+\item Review is a cost of the outcome, priced at the loaded rate of the reviewer.
+\item Integration and change are people costs that arrive before the saving does.
+\item Budget a contingency; most first-year estimates miss.
+\item Divide by successful outcomes, not by cases or tokens.
+\end{keytakeaways}
+
+\clearpage

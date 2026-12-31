@@ -1,0 +1,97 @@
+% =====================================================================
+%  Chapter 12 -- Holdouts and difference-in-differences
+% =====================================================================
+\chapter{Holdouts and Difference-in-Differences}
+\label{ch:instruments}
+
+Two instruments carry most of the weight in a level 4 business case. A holdout\idx{Holdout} compares
+treated and untreated cases at the same time. A difference-in-differences\idx{Difference-in-differences} panel compares
+the change in treated units with the change in untreated units. The first is for a
+workflow you can split; the second is for a deployment that arrives by site, branch or
+region. Both produce an estimate and an interval; neither produces a verdict on its
+own.
+
+\section{The holdout}
+
+A holdout is a randomised comparison of two arms for a fixed period. The design
+questions are few and each is consequential: randomise cases or users; define the
+primary outcome before the first case; fix the horizon; decide how spillover is
+handled; and state what the test can and cannot see.
+
+In the workbook, the holdout records 2,628 cases in each arm over six weeks, with the
+same case mix. The control arm resolved 74.12 per cent; the treatment arm resolved
+80.33 per cent. The lift is 6.20 points with a standard error of 1.15 points. The 95
+per cent interval runs from 3.94 to 8.46 points and excludes zero; the two-sided test
+has a z of 5.38. The minimum detectable effect\idx{Minimum detectable effect} at 80 per cent power is 3.23 points, so
+the observed lift is about twice the smallest effect the design could have seen. Mean
+handle time fell by 0.99 minutes, with an interval from $-1.31$ to $-0.67$.
+
+The read printed by the script is ``CONTINUE: the lift is positive with a lower bound
+above zero.'' The limit is printed beside it. A fixed-horizon, two-arm test cannot
+price the platform or the change cost, and it says nothing about year two. Those are
+the ledgers\idx{Ledger} of Chapter 11, not the instrument of this chapter.
+
+\listingrange{LISTING 12.1a}{code/holdout.py}{listings/holdout.py}{1}{34}
+\listingrange{LISTING 12.1b}{code/holdout.py}{listings/holdout.py}{35}{67}
+\transcriptfile{TRANSCRIPT 12.1}{holdout.txt}{listings/output/holdout.txt}
+
+\section{The difference-in-differences panel}
+
+The holdout answers a question about cases. The panel answers a question about sites.
+In the workbook, eight sites are observed over four periods; four adopt the assistant
+between periods two and three. The control sites improve by 2.1 points over the
+period, from a mix of trend and local learning. The treated sites improve by 9.3
+points. The difference-in-differences estimate is the excess of the treated change over
+the control change: 7.2 points. The pre-trend\idx{Pre-trend} gap, the difference between the treated
+and control changes from period one to period two, is $-0.4$ points. If the pre-trend
+were large, the treated and control sites would already be diverging before adoption
+and the estimate would be suspect.
+
+The script also bootstraps the estimate by resampling sites within each group. The
+interval is narrow, from 6.8 to 7.7 points, because the four treated sites move almost
+identically. The limit is not statistical and it is printed: the bootstrap\idx{Bootstrap} treats each
+site as one observation and cannot rule out a concurrent change in mix, staffing or
+demand. A site that reorganised in period three would be attributed to the assistant.
+That is why the panel is evidence, not proof.
+
+\listingrange{LISTING 12.2a}{code/did.py}{listings/did.py}{1}{43}
+\listingrange{LISTING 12.2b}{code/did.py}{listings/did.py}{44}{85}
+\transcriptfile{TRANSCRIPT 12.2}{did.txt}{listings/output/did.txt}
+
+\section{Which instrument to use}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.95in}P{1.45in}Y}
+\toprule
+\thd{Situation} & \thd{Instrument} & \thd{What to report} \\
+\midrule
+Cases can be split at random & Holdout & lift, interval, MDE, handle time, limit \\
+Deployment arrives by site & Difference-in-differences & DiD estimate, pre-trend, interval, concurrent-change risk \\
+Both possible & Pre-specified staged rollout & primary outcome, fixed horizon,
+stopping rule \\
+Neither possible & Matched sites or before-and-after & the design limit, stated as a
+level 3 result \\
+\bottomrule
+\end{tabularx}
+\caption{Choosing the counterfactual. A level 3 design is not a failure; it is a
+limitation that has to be written down.}
+\label{tab:instruments}
+\end{table}
+
+A business case that has to choose between a holdout in one workflow and a panel across
+sites should normally do both: the holdout shows the effect on the case, and the panel
+shows whether it survives the ordinary variation of the network. The cost of the second
+is usually low once the records exist; the cost of not having it is a pilot\idx{Pilot} that works
+in one place and cannot be generalised.
+
+\begin{keytakeaways}
+\item A holdout estimates the effect against a contemporaneous comparison.
+\item A difference-in-differences panel uses the comparison of changes across sites.
+\item Report the interval and the minimum detectable effect, not only the point.
+\item Check the pre-trend before believing the estimate.
+\item Print the limit of the design on the same page as the result.
+\end{keytakeaways}
+
+\clearpage

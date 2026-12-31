@@ -1,0 +1,137 @@
+% =====================================================================
+%  Chapter 14 -- Part V: the six gates
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/plate_operations.jpg}
+\renewcommand{\partintro}{The evidence and the arithmetic meet in a decision that has an owner and a date. This part turns them into six gates\idx{Six gates}, a sourcing rule and a board paper\idx{Board paper} with a stop clause\idx{Stop clause}.}
+\clearpage
+\part{The Decision}
+
+\chapter{The Six Gates}
+\label{ch:gates}
+
+A framework is a list of things to think about. A decision procedure is a list of
+questions that can stop a project. The six gates are the second kind. Each has a
+question, an artifact that answers it, a script that computes the artifact when the
+arithmetic is needed, and a failure mode that sends the proposal back.
+
+The gates come in three pairs. The first pair asks whether the question is worth
+asking: whether the task qualifies, and whether the current cost of the outcome is
+known well enough to compare against. The second pair asks for the economics and the
+effect: the full cost per successful outcome\idx{Cost per successful outcome}, and the effect measured against a
+comparison rather than a memory. The third pair asks whether the gain converts and
+whether the commitment is reversible: whether saved time becomes cash within the
+hurdle\idx{Hurdle rate} the organisation actually enforces, and whether the build, buy\idx{Build or buy} or share choice
+leaves an exit that is priced.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{P{0.28in}P{1.22in}P{1.42in}Y}
+\toprule
+\thd{G} & \thd{Question} & \thd{Artifact that answers it} & \thd{Failure mode} \\
+\midrule
+1 & Is the task frequent, exposed and measurable? & Process map, volume, a stated
+success definition, a named owner & A demonstration without a process; no denominator
+\\
+2 & Is the current cost of the outcome known before launch? & Baseline record:
+volume, minutes, rate, success, rework (Chapter 10) & Baseline reconstructed after the
+pilot\idx{Pilot}; definition moved \\
+3 & Is the full cost per successful outcome below the baseline\idx{Baseline}? & Unit-cost ledger\idx{Ledger}
+including review, integration, change and contingency (Chapter 6) & Cost compared per
+token\idx{Token}, or per case without the failure rate \\
+4 & Is the effect measured against a comparison? & Holdout, matched sites or panel;
+interval and MDE\idx{Minimum detectable effect} (Chapter 12) & A before-and-after dashboard or a user survey \\
+5 & Does the saving convert within the actual hurdle? & Conversion ledger and cash
+profile; payback\idx{Payback} and NPV\idx{Net present value} (Chapters 9 and 11) & Time saved treated as cash; hurdle not
+stated \\
+6 & Is the commitment reversible with a priced exit? & Sourcing decision, contract
+terms, exit cost, stop clause (Chapters 15 and 16) & Multi-year lock on an interface
+the supplier can retire \\
+\bottomrule
+\end{tabularx}
+\caption{The six gates. Failure at a gate stops the proposal or sends it back; it does
+not lower the gate.}
+\label{tab:gates}
+\end{table}
+
+\section{The first pair: does the problem qualify, and is the baseline real?}
+
+Gate 1 is a filter for enthusiasm. A task qualifies when it is frequent, exposed to
+cost or revenue, and measurable at the outcome. Frequent means enough cases to matter
+and enough cases to measure. Exposed means the cost or the revenue is visible in a
+ledger, not only in a satisfaction score. Measurable means a definition of success
+that two people can apply to the same case. A task that fails any of the three is not
+ready for a budget; it is ready for a process map.
+
+Gate 2 is the one that cannot be recovered. The baseline is recorded before launch:
+volume, cycle time, success rate, rework, loaded cost, handoffs, quality and the
+period. The workbook's baseline file has three columns and is already enough to
+compute a manual cost per successful outcome; a real one will have eight. If the
+proposal cannot show the baseline before the first case is assigned, the most the
+project can claim later is a level 3 result. That is not a reason to stop a small
+experiment. It is a reason not to sign a multi-year commitment on the strength of it.
+
+\section{The second pair: are the economics positive, and is the effect real?}
+
+Gate 3 compares the full cost per successful outcome with the baseline on the same
+definition. Full means the five lines: tokens, review, integration, change and
+contingency. The comparison is per success, not per case. The question is not whether
+the invoice is small; it is whether the numerator divided by the successes is below
+the manual number. In the workbook, the invoice-query workflow passes with \$2.14
+against \$9.17; the report-draft workflow passes by a wider margin because the manual
+cost of a drafted report is high; a workflow whose review minutes exceed the manual
+minutes will fail, and the gate should let it fail.
+
+Gate 4 asks whether the effect is real. The artifact is a comparison: a holdout\idx{Holdout}, a
+matched set of sites, a difference-in-differences\idx{Difference-in-differences} panel, or a randomised staged
+rollout. The result is reported with its interval, its minimum detectable effect and
+its design limit. A before-and-after dashboard is a level 3 result and should be
+labelled as one. A satisfaction survey is a level 2 result and should not be presented
+as a return on investment.
+
+\section{The third pair: does it convert, and is the exit priced?}
+
+Gate 5 is the one that most business cases fail after they have passed the first four.
+The saving is observed, the pilot works, and the time is never redeployed. The gate
+asks for the conversion ledger: the net hours after verification, the share actually
+redeployed or removed from a budget, the loaded rate and the booked cash. It then asks
+whether the booked cash arrives within the hurdle the organisation enforces. If the
+evidence supports a two-year payback and the committee enforces twelve months, the
+proposal says so and offers a capped pilot with a stop date, not a re-forecast.
+
+Gate 6 asks whether the commitment is reversible. The build, buy or share decision has
+to leave an exit that is priced in the investment ledger: data export, contract
+termination, integration removal, retraining, the cost of moving to another model or
+supplier. A three-year contract at a favourable price is not favourable if exit costs
+more than the discount. Chapter 15 sets out the five conditions for build; Chapter 16
+puts the exit into the board paper.
+
+\begin{seamnote}{The gate sheet in one page}
+\small
+\begin{enumerate}
+\item \textbf{Qualify.} Volume, exposure, measurable outcome, owner.
+\item \textbf{Baseline.} Recorded before launch; definition frozen.
+\item \textbf{Unit economics\idx{Unit economics}.} Full cost per successful outcome below baseline.
+\item \textbf{Effect.} Comparison, interval, MDE, level named.
+\item \textbf{Conversion.} Net hours, redeployment, booked cash, actual hurdle.
+\item \textbf{Exit.} Priced exit and stop clause in the contract.
+\end{enumerate}
+\end{seamnote}
+
+The gates are not a new framework layered on the evidence; they are the evidence
+restated as procedure. The failure literature locates failure in organisations, data
+and metrics \src{9}\src{28}; the experimental literature locates the measured effect
+in task-specific output that consumes review capacity\idx{Review capacity} \src{19}\src{20}; the cost
+literature locates the money in oversight and integration \src{36}\src{40}; the
+standards literature supplies the conversion rules and the grain needed to join cost
+to outcomes \src{62}\src{56}; the finance surveys supply the hurdles the procedure has
+to satisfy \src{7}\src{33}. The gates are the point at which those five literatures
+meet the reader's own numbers.
+
+\begin{takeaway}{A gate is a right to stop}
+The value of a gate is not that it approves projects; it is that it gives a committee a
+legitimate reason to stop one before the money is committed. A process that has never
+stopped anything is not a gate.
+\end{takeaway}
+
+\clearpage

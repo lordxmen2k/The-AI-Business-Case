@@ -1,0 +1,163 @@
+% =====================================================================
+%  Chapter 10 -- Part IV: baselines and the counterfactual
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/plate_workshop.jpg}
+\renewcommand{\partintro}{This part is the handbook. It is the part a finance team can use on Monday morning without a vendor\idx{Vendor}, and the part an engineer can run on a laptop.}
+\clearpage
+\part{The Measurement Handbook}
+
+\chapter{Baselines and the Counterfactual}
+\label{ch:baseline}
+
+There is one number in an AI business case that cannot be recovered after launch: the
+baseline\idx{Baseline}. A pilot\idx{Pilot} starts, the process changes, the team learns, and the old way of
+working is gone. From that point on, every comparison is a reconstruction. The UK
+Copilot trial could not identify how the 26 minutes a day were spent \src{17}; the
+Department for Business and Trade could not connect reported savings to productivity\idx{Productivity}
+\src{18}; DORA\idx{DORA}'s 2026 report puts the before-and-after design at the centre of its
+method for exactly this reason \src{22}. The baseline is not paperwork. It is the
+instrument without which the rest of the book cannot be used.
+
+\section{What a baseline has to contain}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.90in}P{1.62in}Y}
+\toprule
+\thd{Field} & \thd{What to record} & \thd{Why it matters} \\
+\midrule
+Volume & cases per week or month, by workflow and location & the denominator of every
+unit cost; seasonality enters here \\
+Cycle time & elapsed minutes and working minutes, start to finish & the saving the team
+will claim; elapsed and working differ \\
+Success rate & first-pass acceptance on a stated definition & a cheaper system with more
+failures can cost more per success \\
+Rework & correction minutes, escalations, repeat contacts & the hidden half of the
+review line \\
+Loaded cost & salary, benefits, overhead and supervision per hour & the rate that
+converts minutes into currency \\
+Handoffs & number of queues, systems and approvals per case & where AI changes the
+process rather than the task \\
+Quality & defects, complaints, audit findings, error rate & the outcome the customer
+sees; not the same as throughput\idx{Throughput} \\
+Period & four to eight weeks, including a seasonal comparison & a single week is a
+day in a costume \\
+\bottomrule
+\end{tabularx}
+\caption{The baseline record. Eight fields cover most workflows; add fields when the
+outcome definition demands them, and freeze the definition before the pilot.}
+\label{tab:baseline}
+\end{table}
+
+The workbook's baseline file illustrates the minimal form: for each workflow, the
+manual minutes, the loaded hourly rate and the manual success rate. For the invoice
+query, nine minutes at \$55 an hour and a 90 per cent success rate give \$9.17 per
+successful outcome. At 52,000 cases a year the manual cost of the outcome is
+\$476,840; the AI system at \$2.14 per success on the same volume would be \$111,280.
+The gross difference is the number the case will claim, and it is only as good as the
+three baseline fields.
+
+\section{The counterfactual: five designs}
+
+A baseline tells you what the process cost before. A counterfactual\idx{Counterfactual} tells you what it
+would have cost without the AI. There are five ordinary ways to construct one, in
+increasing order of strength and cost.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.82in}P{1.42in}Y}
+\toprule
+\thd{Design} & \thd{What it controls for} & \thd{What it cannot control for} \\
+\midrule
+Before and after & the same unit over time & seasonality, learning, other projects,
+the novelty effect \\
+Holdout (A/B) & contemporaneous shocks, seasonality, the counterfactual for the treated
+cases & spillovers between arms, small samples, cost of withholding \\
+Matched sites & differences between units that are stable over the period & selection
+on unobserved factors, common shocks \\
+Difference-in-differences & stable unit differences and common time shocks & parallel
+trends failing, concurrent local changes \\
+Randomised or staged rollout & selection and time, under a pre-specified design & cost,
+external validity, ethics of withholding \\
+\bottomrule
+\end{tabularx}
+\caption{Five designs and what each buys. Level 4 designs are the practical target for
+a business case; level 5 designs are for the largest commitments.}
+\label{tab:designs}
+\end{table}
+
+A holdout\idx{Holdout} is the most common design in a single workflow: cases are assigned at random
+to the assistant or the current process for a fixed period. A matched-site design is
+the right one when the treatment is deployed by site: a branch, a plant, a region. A
+difference-in-differences\idx{Difference-in-differences} panel is the right one when adoption arrives at different
+times in different units. A randomised or staged rollout is the right one for a
+commitment large enough to justify the design cost.
+
+\section{Pre-specification: the thing that turns a result into evidence}
+
+A pre-specified analysis fixes six things before the first case is assigned.
+
+\begin{enumerate}
+\item \textbf{The primary outcome.} One number, with a definition: first-pass
+resolution within 24 hours, cost per successful outcome\idx{Cost per successful outcome}, audit defects per 1,000 cases.
+Secondary outcomes can be added; the primary one cannot be moved after the result.
+\item \textbf{The exposure.} Who counts as treated, when adoption begins, and what
+counts as use; a seat assigned is not a case treated.
+\item \textbf{The comparison.} Holdout, matched sites, panel, or before-and-after; the
+unit of analysis is named with it.
+\item \textbf{The horizon.} Six weeks, one quarter, one year; fixed at the outset.
+\item \textbf{The analysis.} The estimator (difference of proportions, DiD, regression),
+the one-sided or two-sided test, and the segment cuts that will be reported.
+\item \textbf{The stopping rule.} The condition to continue, the condition to stop, and
+the date on which the answer becomes no.
+\end{enumerate}
+
+\section{How large does the sample have to be?}
+
+A business case does not need a theorem, but it does need an order of magnitude. For a
+comparison of two proportions, the minimum detectable effect\idx{Minimum detectable effect} at 80 per cent power and
+a two-sided 5 per cent test is approximately
+
+\begin{equation}
+\text{MDE} \;\approx\; (1.96 + 0.84)\sqrt{\frac{p_c(1-p_c)}{n_c} +
+\frac{p_t(1-p_t)}{n_t}}
+\label{eq:mde}
+\end{equation}
+
+The workbook's holdout has 2,628 cases per arm around a control rate of 74 per cent.
+The standard error of the difference is 1.15 points, so the minimum detectable effect
+is 3.23 points; the observed lift is 6.20 points. With 200 cases per arm the same
+arithmetic would have produced an MDE of about 11 points, and the observed 6-point
+lift would have been indistinguishable from noise. The holdout script prints both
+numbers beside every lift \src{12}.
+
+\section{Five ways a baseline gets spoilt}
+
+The most common failure is not a statistical one; it is a boundary that moves. A
+workflow is redefined during the pilot, a source system changes, the team is
+reorganised, the measure moves from tickets closed to issues resolved, or the
+seasonality is a holiday. Write the definition down, freeze it, and note any change
+with its date. If the definition changes, the comparison is between two different
+things and the paper should say so.
+
+The second is spillover: the control cases learn from the treated ones, or the same
+agent works both arms. The third is the novelty effect, positive or negative, which is
+why the horizon matters. The fourth is selection: the cases that get assigned to the
+assistant are not random even when the assignment is, because exceptions are routed to
+people. The fifth is unit mismatch: cost is measured per token\idx{Token} and success per case,
+and the two are never joined. The workbook's request log exists to join them.
+
+\begin{keybox}{The baseline checklist}
+\small
+\begin{itemize}
+\item Volume, cycle time, success rate, rework, loaded cost, handoffs, quality, period.
+\item The definition of a successful outcome, frozen and dated.
+\item The comparison: holdout, matched sites, panel or before-and-after, with its limit.
+\item The primary outcome, horizon, analysis and stopping rule, pre-specified.
+\item The MDE, so that a null result can be read as a null rather than a failure.
+\end{itemize}
+\end{keybox}
+
+\clearpage

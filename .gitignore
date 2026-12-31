@@ -18,4 +18,16 @@ source/_drv.*
 source/main.pdf
 source/cover_front.pdf
 source/cover_back.pdf
+source/generated.tex
 source/.wordcount
+source/compile*.log
+figures/cover_front.pdf
+figures/cover_front.png
+figures/cover_back.pdf
+figures/cover_back.png
+figures/_check/
+build/.fccache/
+build/.fonts.conf
+build/.verifytmp/
+build/build.log
+build/partcheck.log

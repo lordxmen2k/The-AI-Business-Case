@@ -1,0 +1,134 @@
+% =====================================================================
+%  Chapter 11 -- The two ledgers
+% =====================================================================
+\chapter{The Two Ledgers}
+\label{ch:twoledgers}
+
+The two ledgers\idx{Ledger} are the oldest idea in capital budgeting and the one most often lost
+in AI programmes. The investment ledger records what is spent to build and run the
+capability. The return ledger records what arrives back. They have different owners,
+different periods and different evidence. When they are merged into one spreadsheet,
+the investment tends to disappear into an operating account while the return appears
+as a percentage of a number that nobody can find again.
+
+For AI the separation has an extra reason. The investment is incurred at a grain the
+finance function recognises: invoices, subscriptions, salaries, integration
+contracts. The return is generated at a grain the business recognises: a case
+resolved, a claim paid, an order booked. Billing systems know settlement; business
+questions need transaction. A November 2026 paper formalises the mismatch between
+settlement-level cost records and transaction-level questions such as what this order,
+claim or case cost in AI \src{56}. The two ledgers are the management answer to that
+mismatch.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.92in}P{1.48in}Y}
+\toprule
+\thd{Investment line} & \thd{What it includes} & \thd{Owner and evidence} \\
+\midrule
+Build & engineering, evaluation, data preparation, integration & delivery owner; time
+records and contracts \\
+Platform & subscriptions, model consumption, gateway, observability & platform owner;
+request-level ledger and invoice \\
+Oversight & review, rework, quality sampling, escalation & operations owner; review
+minutes in the request log \\
+Change & training, workflow redesign, communications, role changes & transformation
+owner; programme plan and headcount \\
+Governance & audit, policy, risk assessment, legal review & risk owner; policy
+records and audit findings \\
+Contingency & retries, unused seats, rework, switching cost & finance owner; stated
+percentage with a draw-down rule \\
+\bottomrule
+\end{tabularx}
+\caption{The investment ledger. Every line has a named owner and evidence that can be
+inspected.}
+\label{tab:investment}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.92in}P{1.48in}Y}
+\toprule
+\thd{Return line} & \thd{What it includes} & \thd{Attestation} \\
+\midrule
+Cost avoided & a budget reduced, a contract not renewed, overtime removed & finance owner;
+reconciled to the ledger \\
+Time converted & net hours redeployed into output, or removed from headcount & line
+manager and finance; named team and date \\
+Revenue gained & additional sales, better conversion, faster billing & commercial
+owner; order or billing record \\
+Risk reduced & error, fraud, downtime or compliance cost avoided & risk owner; incident
+or audit record \\
+\bottomrule
+\end{tabularx}
+\caption{The return ledger. Each line has an owner different from the team that claims
+it; the VEST schema's attestation rule is the model \src{63}.}
+\label{tab:return}
+\end{table}
+
+\section{The arithmetic finance recognises}
+
+Three measures carry the two ledgers into a committee. Net present value discounts
+each year's net cash at the organisation's rate:
+
+\begin{equation}
+\text{NPV\idx{Net present value}} = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t},
+\qquad C_t = \text{return}_t - \text{investment}_t
+\label{eq:npv}
+\end{equation}
+
+Return on investment compares the net over the period with the total invested; payback\idx{Payback}
+is the date at which cumulative net cash turns positive. The three answer different
+questions: NPV asks whether the project adds value at the cost of capital, ROI\idx{ROI} asks
+what the return is relative to the spend, and payback asks how long the organisation
+has to wait. The first is the finance answer, the second is the committee's headline,
+and the third is the hurdle\idx{Hurdle rate} that most often decides the project.
+
+\section{The worked case's ledger}
+
+Table 11.3 is the printed output of \file{tco.py} for the three-year case used in
+Part VII: an invoice-query assistant with \$165,000 of build, \$55,000 of change,
+\$48,000 a year of subscription, and the adoption and realisation assumptions stated
+on the first line. The gross benefit is the volume times the adoption rate times the
+saving per successful outcome, reduced by the realisation factor\idx{Realisation factor}. The net cash subtracts
+the subscription. The initial outlay of \$220,000 is in year zero.
+
+\transcriptfile{TRANSCRIPT 11.1}{tco.txt}{listings/output/tco.txt}
+
+The base case has a net present value of \$246,974 at a 10 per cent discount rate\idx{Discount rate}, a
+three-year return on investment of 101.2 per cent and a payback of 1.75 years. The
+audit-haircut\idx{Haircut} case, in which 15 per cent of the benefit does not survive review, still
+has a positive NPV of \$159,023 and a payback of two years. The sensitivity\idx{Sensitivity} grid is
+the part a committee should look at: at a realisation factor of 0.70 and adoption 60
+per cent of plan, the NPV is negative \$93,000; at the base adoption and a realisation
+of 0.85, it is \$159,000. The line ``HURDLE TEST: payback 1.75 years against a
+12-month hurdle'' is printed as a warning, not a footnote: the base case does not meet
+a twelve-month hurdle, and no honest presentation of it should claim that it does.
+
+\section{What the ledgers cannot tell you}
+
+They cannot tell you whether the baseline\idx{Baseline} is honest, because the baseline is an input.
+They cannot tell you whether the comparison is credible, because the counterfactual\idx{Counterfactual} is
+an input. They cannot tell you whether the benefit will survive an audit, which is why
+the haircut row exists. And they cannot price the exit unless the exit is written into
+the investment ledger as a line: the cost of data export, contract termination,
+integration removal and retraining.
+
+The ledgers are a discipline for making assumptions visible. That is all they are, and
+it is enough. A committee that can see the assumptions can argue with them; a committee
+that sees only a percentage cannot.
+
+\begin{keybox}{The two-ledger test}
+\small
+\begin{enumerate}
+\item Can the investment be traced to invoices, time records and contracts?
+\item Can the return be traced to a budget line, a headcount or a revenue record?
+\item Is the return owned by somebody other than the team that claims it?
+\item Are the period, the discount rate and the currency the same on both sides?
+\item Is the exit priced in the investment ledger, not discovered after the launch?
+\end{enumerate}
+\end{keybox}
+
+\clearpage

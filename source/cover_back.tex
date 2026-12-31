@@ -1,0 +1,112 @@
+% =====================================================================
+%  Back cover — The AI Business Case
+%  Typeset standalone at the 6 x 9 in trim, full bleed.
+%  The plate is a desk at night, a different image from the front.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{microtype}
+
+\setmainfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setsansfont[
+  UprightFont={Outfit Regular}, BoldFont={Outfit Bold},
+  ItalicFont={Outfit Regular}, ItalicFeatures={FakeSlant=0.20},
+  BoldItalicFont={Outfit Bold}, BoldItalicFeatures={FakeSlant=0.20},
+  Ligatures={TeX}]{Outfit}
+\setmonofont[
+  UprightFont={DejaVu Sans Mono}, BoldFont={DejaVu Sans Mono Bold},
+  Ligatures={TeX}]{DejaVu Sans Mono}
+
+\input{identity.tex}
+\definecolor{ink}{HTML}{F5EFE2}
+\definecolor{inkdim}{HTML}{CDBFAA}
+\definecolor{accent}{HTML}{E2AC63}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\newcommand{\scrimtop}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^1.6}%
+    \pgfmathsetmacro{\ya}{9-(#1)*(\t+(1/60))}%
+    \pgfmathsetmacro{\yb}{9-(#1)*\t}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+\newcommand{\scrimbottom}[2]{%
+  \begingroup
+  \foreach \i in {0,...,60}{%
+    \pgfmathsetmacro{\t}{\i/60}%
+    \pgfmathsetmacro{\a}{#2*(1-\t)^0.55}%
+    \pgfmathsetmacro{\ya}{(#1)*\t}%
+    \pgfmathsetmacro{\yb}{(#1)*(\t+(1/60))}%
+    \fill[black,opacity=\a]
+      ([yshift=\ya in]current page.south west) rectangle
+      ([yshift=\yb in,xshift=6in]current page.south west);}%
+  \endgroup}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=center,inner sep=0] at (current page.center)
+    {\includegraphics[width=\paperwidth,height=\paperheight]{../figures/plates/cover_back_plate.jpg}};
+
+  \fill[black,opacity=0.26] (current page.south west) rectangle (current page.north east);
+  \scrimtop{2.3}{0.88}
+  \scrimbottom{1.9}{0.90}
+
+  % top label
+  \node[anchor=south west,inner sep=0,text=accent] at ([xshift=0.62in,yshift=8.52in]current page.south west)
+    {\ttfamily\fontsize{6.8}{8.2}\selectfont
+     \addfontfeatures{LetterSpace=14}THE AI BUSINESS CASE};
+  \fill[accent] ([xshift=0.62in,yshift=8.38in]current page.south west)
+         rectangle ([xshift=5.38in,yshift=8.395in]current page.south west);
+
+  % the blurb band, ruled by a single vertical accent
+  \fill[black,opacity=0.74]
+    ([xshift=0in,yshift=2.12in]current page.south west)
+    rectangle ([xshift=6in,yshift=5.82in]current page.south west);
+  \fill[accent]
+    ([xshift=0.62in,yshift=2.12in]current page.south west)
+    rectangle ([xshift=0.665in,yshift=5.82in]current page.south west);
+
+  \node[anchor=north west,inner sep=0,text=ink,align=justify,
+        text width=4.22in] at ([xshift=0.90in,yshift=5.58in]current page.south west)
+    {\fontsize{8.6}{12.0}\selectfont\sffamily
+     Most AI spending is decided on a demonstration and defended with a
+     percentage. This book replaces both with a ledger.\par\vspace{5pt}
+     It sets out the six gates every commitment should pass, the two ledgers
+     that keep investment and return apart, and the one baseline that cannot
+     be recovered after launch. Then it shows the arithmetic: cost per
+     successful outcome, a holdout test, a difference-in-differences, a
+     redeployment ledger and a simulation of the decision, with runnable code
+     and the output it prints.\par\vspace{5pt}
+     Between one-third and one-half of AI initiatives fall short of the target.
+     Fewer than four in ten organisations can calculate the cost of a single
+     outcome. The constraint is not the model. It is the measurement.\par\vspace{5pt}
+     For executives, finance teams, boards, and the engineers who answer
+     to them.};
+
+  % author and credits
+  \fill[accent] ([xshift=0.62in,yshift=1.38in]current page.south west)
+         rectangle ([xshift=1.30in,yshift=1.395in]current page.south west);
+  \node[anchor=south west,inner sep=0,text=ink] at ([xshift=0.62in,yshift=1.02in]current page.south west)
+    {\fontsize{11.6}{13.4}\selectfont\sffamily\bfseries GERALD ENRIQUE NELSON MC KENZIE};
+  \node[anchor=south west,inner sep=0,text=inkdim,text width=4.6in,align=left] at ([xshift=0.62in,yshift=0.34in]current page.south west)
+    {\fontsize{7.8}{10.8}\selectfont\sffamily
+     \bookImprint\enspace\textperiodcentered\enspace \bookEdition\enspace\textperiodcentered\enspace Facts current to \bookFactsDate\\
+     Licensed under the \bookLicense\enspace\textperiodcentered\enspace \mbox{DOI \bookDOI}\\[3pt]
+     \bookRepository};
+\end{tikzpicture}
+\null
+\end{document}

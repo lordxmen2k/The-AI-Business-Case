@@ -1,0 +1,184 @@
+% =====================================================================
+%  Back matter: glossary, notes and references, further reading, index,
+%  acknowledgments, about the author, colophon.
+% =====================================================================
+
+% ---- Glossary -----------------------------------------------------------
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\markboth{Glossary}{Glossary}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+  font=\sffamily\bfseries\small,itemsep=4pt,topsep=4pt]
+\item[Attestation] The signature of a role other than the claimant that booked value
+has arrived; required by the VEST schema and by any credible return ledger.
+
+\item[Baseline] The cost of the outcome before the system existed, measured on the same
+definition of success; recorded before launch and frozen.
+
+\item[Booked value] Value that has reached a budget line, a headcount decision or a
+revenue record and has been attested by a second role.
+
+\item[Cached tokens] Input tokens repeated from a prior call and billed at a lower
+rate; part of the input count in the workbook.
+
+\item[Conversion] The path from an observed saving to a booked one: net after
+verification, then redeployed or removed from a budget, then attested.
+
+\item[Cost per successful outcome] Total cost of a workflow divided by the outcomes
+that meet the stated definition of success.
+
+\item[Counterfactual] What would have happened without the system: a holdout, matched
+sites, a panel or a randomised rollout.
+
+\item[Difference-in-differences] An estimate that subtracts the change in a comparison
+group from the change in a treated group, under a parallel-trends assumption.
+
+\item[Evidence level] The position of a claim on the five-level ladder of Chapter 3.
+\item[Holdout] A randomised comparison of treated and untreated cases at the same time.
+\item[J-factor] The realisation factor: the share of the nominal saving that survives
+in practice in a given year.
+\item[Loaded rate] The hourly cost of an employee including salary, benefits,
+overhead and supervision.
+\item[Minimum detectable effect] The smallest effect a design can detect at a stated
+power and significance level.
+\item[Net present value] The sum of discounted net cash flows over the life of the
+case.
+\item[Payback] The date at which cumulative net cash turns positive.
+\item[Redeployment] The assignment of saved time to new or additional work; the step
+between capacity and cash.
+\item[Review minutes] The human minutes recorded against a request for checking,
+correcting and escalating the output.
+\item[Settlement grain] Cost recorded by invoice and charge period; the grain of
+billing systems.
+\item[Spend watch] A weekly review of spend by team, outcome and forecast, with
+anomaly flags.
+\item[Stop clause] A measurable condition, date and owner under which the answer to the
+project becomes no.
+\item[Transaction grain] Cost and outcome recorded at the level of one case, order or
+claim; the grain of business questions.
+\item[Two ledgers] The separation of the investment ledger from the return ledger, with
+different owners and evidence.
+\item[Unit cost] The cost of one outcome, as distinct from the price of one token.
+\end{description}
+
+\clearpage
+
+% ---- Notes and references ----------------------------------------------
+\chapter*{Notes and References}
+\addcontentsline{toc}{chapter}{Notes and References}
+\markboth{Notes and References}{Notes and References}
+
+The 90 sources below are the evidence base dated 31 December 2026. Numbers in square
+brackets in the text refer to this list. Each entry gives the source and its URL; the
+sample, design and caveat for the load-bearing claims are in Appendix C. Where a
+source was read through a secondary report, the entry says so. Where two sources
+conflict, Appendix C lists the conflict rather than resolving it silently.
+
+\vspace{4pt}
+\input{references.tex}
+
+\clearpage
+
+% ---- Further reading ----------------------------------------------------
+\chapter*{Further Reading}
+\addcontentsline{toc}{chapter}{Further Reading}
+\markboth{Further Reading}{Further Reading}
+
+The books and standards below are the nearest neighbours to this one. They are listed
+because they are useful, not because the book agrees with them.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,
+  font=\sffamily\bfseries\small,itemsep=5pt,topsep=4pt]
+\item[The Business Case for AI, 2nd edition --- Kavita Ganesan (Opinosis Analytics,
+due January 2027)] A practitioner's framework for building the internal case, with
+chapters on generative AI, agents and world models. Its argument that investment is
+often driven by the fear of missing out is close to the position of Chapter 18; the
+difference is that this book prices the option rather than only naming the motive.
+\item[The AI Value Realization and ROI Playbook (2026)] A system for connecting AI
+initiatives to outcomes and owners, with total cost, net benefit and return on
+investment frameworks. Useful as a management checklist; it does not carry runnable
+code or a dated ledger.
+\item[The Return on AI --- Mittal and Sawhney; AI ROI --- Figurelli] Two strategy-led
+treatments of the same question. Both are stronger on the language of value than on
+the arithmetic of a single successful outcome.
+\item[The ROI of AI-assisted Software Development --- DORA (2026)] The two-ledger
+model and the J-curve, with the verification tax and the worked example quoted in
+Chapter 11. The best public treatment of the delivery case.
+\item[The State of FinOps and the FOCUS specification --- FinOps Foundation] The
+practical standard for cost allocation and the closest thing to a common schema for AI
+spend. FOCUS 1.5 was ratified on 3 December 2026.
+\item[Standards of Evidence --- Nesta] The five-level ladder adapted in Chapter 3. It
+is written for social innovation, and it travels well.
+\item[The State of Tokenomics --- Tokenomics Foundation] The observe, net, convert,
+book chain and the VEST attestation schema; the best public statement of why time
+saved is not money saved.
+\item[AI Economics Hub evidence register] A dated, downloadable register of verified
+AI economics statistics with samples and caveats; the model for Appendix C.
+\item[The NBER working papers on generative AI at work] The support-agent study, the
+executive productivity study and the small-seller study are the best public field
+evidence on who gains and by how much.
+\item[The Gartner and Forrester series] Read them for the expiry date and the question,
+not for the headline. A forecast with a date is a forecast; one without a date is an
+opinion with a citation.
+\end{description}
+
+\clearpage
+
+% ---- Index --------------------------------------------------------------
+\printindex
+
+% ---- Acknowledgments ----------------------------------------------------
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+\markboth{Acknowledgments}{Acknowledgments}
+
+This book is in debt to the researchers, survey editors, standards bodies and company
+teams whose work is listed in the notes. Their reports made the evidence base; the
+sceptics among them made the argument harder and better. The errors that remain are
+the author's.
+
+\clearpage
+
+% ---- About the Author ---------------------------------------------------
+\chapter*{About the Author}
+\addcontentsline{toc}{chapter}{About the Author}
+\markboth{About the Author}{About the Author}
+
+Gerald Enrique Nelson Mc Kenzie writes about questions where money, evidence and
+institutions meet. He publishes the sources, the ledgers and the code with the books,
+so that a reader can check an argument rather than take it on trust.
+
+\clearpage
+
+% ---- Colophon ------------------------------------------------------------
+\chapter*{Colophon}
+\addcontentsline{toc}{chapter}{Colophon}
+\markboth{Colophon}{Colophon}
+
+\noindent
+\begin{tabularx}{\textwidth}{@{}P{1.45in} X@{}}
+\toprule
+Author & \bookAuthor \\
+Publisher & \bookImprint \\
+Edition & \bookEdition \\
+DOI & \bookDOI \\
+Licence & \bookLicense \\
+Source & \texttt{\bookRepository} \\
+Facts current to & \bookFactsDate \\
+Extent & \bookPages\ pages, \bookWords\ words \\
+Errata & None at the date of publication; corrections are recorded in the source
+repository \\
+\bottomrule
+\end{tabularx}
+
+\vfill
+\noindent{\color{txtdim}
+Set in Outfit and DejaVu Sans Mono, with Fira Math for the mathematics.
+Typeset with XeLaTeX. The plates are photographs taken for this edition; the
+typography and the legibility scrims are vector over them.\par}
+\vspace{10pt}
+\noindent{\color{txtdim}
+Signed by the author, Tico Internet LLC, \bookFactsDate.\par}
+
+\clearpage

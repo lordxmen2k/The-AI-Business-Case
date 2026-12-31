@@ -1,0 +1,20 @@
+REDEPLOYMENT LEDGER  (redeploy.csv, invoice-query desk)
+================================================================
+Loaded rate $58.00/h; verification and rework take 35% of observed
+saved hours before any value is booked.
+----------------------------------------------------------------
+period  observed h  net h  redeployed  converted h  booked cash  cumulative
+------  ----------  -----  ----------  -----------  -----------  ----------
+Q1            1620   1053         12%          126       $7,329      $7,329
+Q2            1880   1222         20%          244      $14,175     $21,504
+Q3            2140   1391         31%          431      $25,010     $46,514
+Q4            2290   1488         40%          595      $34,533     $81,047
+----------------------------------------------------------------
+  observed time at the loaded rate   $459,940
+  booked cash after verification     $81,047
+  conversion of observed value       17.6%
+----------------------------------------------------------------
+  READ: only the converted column is a budget or revenue effect.
+  The gap between observed and booked is the time the organisation
+  did not redeploy; it is capacity, and it is not cash.
+================================================================

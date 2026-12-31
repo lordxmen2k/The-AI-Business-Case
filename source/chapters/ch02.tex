@@ -1,0 +1,170 @@
+% =====================================================================
+%  Chapter 2 -- The 95 per cent problem
+% =====================================================================
+\chapter{The 95 Per Cent Problem}
+\label{ch:95}
+
+The most quoted statistic in this field is also the least measured. In July 2025 the
+Massachusetts Institute of Technology's NANDA\idx{MIT NANDA} project published a report stating that,
+despite \$30 billion to \$40 billion of enterprise investment, 95 per cent of
+organisations were getting zero return \src{26}. The figure travelled further than
+the report. It is quoted in board packs, in vendor\idx{Vendor} decks, in competitor books and in
+conversations that begin with the assumption that AI projects are mostly a waste of
+money.
+
+The report's method is stated in the report. It used 52 structured interviews, 153
+survey responses collected from senior leaders at four conferences, and a review of
+more than 300 publicly disclosed initiatives. It is marked as a preliminary version
+and is not peer-reviewed. Its own limitation says that the percentages reflect the
+sample of 52 organisations and may not represent broader market patterns \src{27}.
+"Zero return" is the authors' phrase for no measurable profit-and-loss impact, which
+is not the same as no value: a workflow that is faster and cheaper without an entry
+in the general ledger\idx{Ledger} is still a change, and a workflow that produces a better answer
+at the same cost may be worth more than the ledger can see. None of this makes the
+report useless. It makes it a level 1 signal about a class of failure, quoted as if it
+were a census.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.86in}P{1.42in}P{0.62in}Y}
+\toprule
+\thd{Source (date)} & \thd{Design and sample} & \thd{Figure} & \thd{What it measures} \\
+\midrule
+MIT NANDA (Jul 2025) & 52 interviews, 153 conference responses, 300+ initiatives;
+preliminary, not peer-reviewed & 95\% & No measurable P\&L impact; small sample \\
+RAND (2024) & Review for the US Department of Defense; opens by citing estimates &
+$>$80\% & A citation of estimates, not a measurement of its own \\
+Gartner\idx{Gartner} (Jul 2024) & Forecast; poor data, risk controls, cost, unclear value & 30\% &
+Generative AI projects abandoned after proof of concept by end-2025 \\
+Gartner (Jun 2025) & Forecast; same four reasons; most agentic projects early-stage
+& $>$40\% & Agentic AI projects cancelled by end-2027 \\
+S\&P Global (Mar 2025) & 1,000+ respondents, North America and Europe; 42\% scrapped
+most initiatives, up from 17\% & 46\% & Average share of proofs of concept abandoned
+before production \\
+Bain (Jun 2026) & 951 companies; about 40\% landed at 0--10\% against a target of
+11--20\% for 37\% & 0--10\% & Share of measured savings, not share of projects \\
+Deloitte (2025) & Payback on a typical AI use case; 13\% best projects, 6\% overall
+& 2--4 yrs & Time to payback\idx{Payback} against 7--12 months for other technology \\
+HKU--Deloitte (Sep 2026) & 205 executives, China and Hong Kong & 9\% & Share of
+projects with negative returns through hidden costs \\
+\bottomrule
+\end{tabularx}
+\caption{The numbers behind the failure headline. The rows are not comparable: they
+answer different questions of different populations, and some are forecasts.}
+\label{tab:failure}
+\end{table}
+
+The measured estimates are lower than the headline and more useful. S\&P Global
+Market Intelligence surveyed more than 1,000 respondents in North America and Europe
+in March 2025 and found that 42 per cent of companies had scrapped most of their AI
+initiatives, up from 17 per cent the year before, and that the average organisation
+abandoned 46 per cent of its proofs of concept before production \src{31}. Bain's
+Automation and AI Pathfinder Survey of 951 companies in June 2026 found that nearly
+40 per cent of companies that measured AI savings landed at 0 to 10 per cent, against
+a target of 11 to 20 per cent for 37 per cent of respondents. It also found that 44
+per cent were funding the next wave from prior savings that had come in below target,
+that 90 per cent were increasing budgets again, and that only 7 per cent ran fully
+autonomous agents in production \src{32}. Deloitte's analysis puts payback on a
+typical use case at two to four years, with 6 per cent of organisations reporting
+payback within a year and 13 per cent among the most successful, against the seven to
+twelve months typical of other technology \src{33}. The 51job survey of 604 Chinese
+firms found 12.4 per cent reporting that AI input did not match output, and the HKU--
+Deloitte index found 9 per cent of projects producing negative returns through hidden
+costs and operational disruption \src{10}\src{9}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_denominators.pdf}
+\caption{The share able to point to a financial result, six surveys, 2026. The bars
+are not a trend: each answers a different question of a different population.}
+\label{fig:denominators}
+\end{figure}
+
+The synthesis that survives all of this is a range with a denominator. Between one-
+third and one-half of AI initiatives stall or fall short of expected returns, depending
+on who counted and what counted as failure. The cheapest failures to measure are
+abandoned pilots: the money stops, the team is reassigned, and the invoice ends. The
+costliest are the systems that reached production and cannot be switched off, because
+the work now runs through them and the contract renews automatically.
+
+\section{Where the failure is located}
+
+Nearly every source, including the most critical, locates the cause in the
+organisation rather than in the model. Data quality, process clarity, ownership of the
+outcome, review capacity\idx{Review capacity} and the absence of a quantified success measure recur in the
+survey after-action reports. Deloitte China's finding that nearly half of projects
+lacked clear quantified success metrics, and the 9 per cent of projects with negative
+returns caused by hidden costs, make the same point from the other side: the failure
+is in the accounting before it is in the model \src{9}.
+
+That matters for how the reader treats a failure rate. A high failure rate is not an
+argument against trying. It is an argument for the baseline\idx{Baseline}, the comparison and the
+stop clause\idx{Stop clause}. The same evidence that says one-third to one-half of initiatives fall
+short also says that the organisations which measure are the ones that can tell
+whether theirs did. The 95 per cent figure, read honestly, is not a verdict on
+the technology. It is a verdict on the quality of the ledger behind the average
+project.
+
+\begin{keybox}{Four questions to ask a failure rate}
+\small
+\begin{enumerate}
+\item \textbf{What is the denominator?} Projects, organisations, use cases, or
+interviews? A share of 52 organisations is not a share of the market.
+\item \textbf{Was it measured or forecast?} A Gartner prediction with an expiry date
+and a RAND citation of estimates belong in a different column from an audit.
+\item \textbf{What counts as failure?} Abandoned before production, cancelled after
+production, or a return below a target? The three have different costs.
+\item \textbf{What is the base?} A failure rate against what comparison, in which
+year, on which definition of success?
+\end{enumerate}
+\end{keybox}
+
+\section{The ceiling and the leaders}
+
+Behind the failure debate sits a more useful number: the share of organisations able
+to point to a financial result at all. Across ten independent samples in the United
+States, Europe and China, that share runs from about 5 per cent to 28 per cent, and
+the share of leaders reporting significant value is consistently in single digits: about
+6 per cent at McKinsey, 7.5 per cent at BCG and 13 per cent at Gartner
+\src{1}\src{4}\src{5}. PwC's survey of 4,454 chief executives found 56 per cent
+reporting no significant financial benefit from AI, 33 per cent reporting gains in cost
+or revenue, and 12 per cent reporting both \src{3}. Deloitte's survey of 3,500 leaders
+found 28 per cent reporting revenue gains and 74 per cent reporting efficiency or
+productivity\idx{Productivity} gains \src{2}. Those two results are not in conflict. They measure
+different things: one a perceived effect on efficiency, the other a financial result.
+
+The book keeps them apart on every page. A board paper\idx{Board paper} that cites ``AI ROI\idx{ROI}'' without
+naming the question, the population and the year is quoting a mood rather than a
+measurement. Two specific cautions belong beside the table. BCG's 2025 baseline
+classified 5 per cent of companies as achieving value at scale and 35 per cent as
+scaling, against a value test that was defined more strictly in the previous edition;
+the 2026 index reports 7.5 per cent and 41 per cent \src{4}\src{11}. When a
+definition moves, a two-year headline cannot be read as improvement. And Gartner's 22
+per cent reaching scale in one survey and 13 per cent reporting significant value in
+another describe different thresholds of the same word \src{5}\src{6}.
+
+\begin{commonmyths}
+\item \textbf{``95 per cent of AI projects fail.''} The figure comes from 52
+interviews and 153 conference responses; the measured abandonment rates are nearer 42
+per cent of initiatives scrapped and 46 per cent of proofs of concept abandoned. Say
+one-third to one-half, and name the denominator.
+\item \textbf{``Most companies see no return.''} Most report task-level gains; a
+minority of roughly one in four or fewer can trace a financial result. The two
+statements are compatible because they measure different things.
+\item \textbf{``If unit prices fall, AI gets cheaper.''} Unit prices fell about 47
+per cent per quarter against a fixed benchmark while enterprise spend rose several-
+fold. The cost is in the layer around the model and in the volume consumed.
+\end{commonmyths}
+
+\section{What the chapter asks the reader to do}
+
+The reader does not have to settle the failure debate. The reader has to develop the
+habit of reading a failure rate before reading a headline, and to ask the same four
+questions of every number in the rest of this book. The next chapter turns the habit
+into a scale. A claim made by a demonstration, a survey, a before-and-after dashboard
+and a randomised rollout sit at different levels of evidence; the level determines
+what the claim can support. Most board papers labelled ``AI ROI'' are level 2 claims
+written in the grammar of level 5. The discipline is to name the level before the
+number is allowed into the room.
+
+\clearpage

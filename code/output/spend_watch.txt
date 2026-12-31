@@ -1,0 +1,25 @@
+SPEND WATCH  (spend_log.csv, 30 days, five teams)
+================================================================
+  total spend $83,751.51   outcomes 57893   cost per outcome $1.45
+  monthly budget $75,000.00   variance $8,751.51 (11.7%)
+----------------------------------------------------------------
+team           spend  outcomes  cost/outcome  share
+-----------  -------  --------  ------------  -----
+engineering  $40,176     26936         $1.49  48.0%
+service      $15,271     10488         $1.46  18.2%
+finance      $11,424      8337         $1.37  13.6%
+sales         $8,944      6375         $1.40  10.7%
+legal         $7,936      5757         $1.38   9.5%
+----------------------------------------------------------------
+  last 7 days      $18,610.51   (daily $2,658.64)
+  first 23 days    $65,141.00   (daily $2,832.22)
+  run-rate for 30 days from the last week  $79,759.33
+----------------------------------------------------------------
+  FLAGGED: spend on one team-day above three times its median
+date               team      spend  team median  ratio
+----------  -----------  ---------  -----------  -----
+2026-12-13  engineering  $4,300.00    $1,237.22   3.5x
+----------------------------------------------------------------
+  NOTE: a spike is a question, not a finding. The ledger says who
+  spent; the gateway log says which keys, prompts and outcomes did.
+================================================================

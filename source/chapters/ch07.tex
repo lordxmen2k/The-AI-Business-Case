@@ -1,0 +1,161 @@
+% =====================================================================
+%  Chapter 7 -- Part III: the field studies
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/plate_finance.jpg}
+\renewcommand{\partintro}{What came back, and how would you know? This part separates field experiments from surveys and then asks the hardest question: does the saving become cash?}
+\clearpage
+\part{Return}
+
+\chapter{What the Field Studies Show}
+\label{ch:field}
+
+Controlled evidence is thinner than survey evidence and worth more per study. The
+field studies in this chapter measured work rather than opinions about work. They are
+the best available answer to the question of whether AI raises measured output, for
+whom, and at what cost to the step after.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.82in}P{1.25in}Y}
+\toprule
+\thd{Study (date)} & \thd{Design and sample} & \thd{Main result and what it means for a case} \\
+\midrule
+METR (Jul 2025) & 16 experienced open-source developers, 246 real issues,
+random assignment & Tasks took 19\% longer with AI; developers expected 24\% faster
+and still believed about 20\% faster afterwards. Self-report is unreliable in both
+directions \\
+METR replication (Feb 2026) & Late-2025 repeat of the design & 30--50\% of developers
+declined to submit some tasks; raw estimates 18\% faster for returning and 4\% for new
+developers, wide intervals. Selection can reverse a result \\
+Brynjolfsson, Li and Raymond & 5,172 customer-support agents; staggered introduction &
+15\% more issues resolved per hour on average; 34\% for novice and low-skilled agents;
+minimal effect for experienced agents \\
+Peng et al. (2023) & Controlled laboratory task & 55.8\% faster on an HTTP server
+task. Laboratory speed-ups overstate field effects \\
+Microsoft Copilot lottery & 7,137 workers, 66 firms; licences allocated by lottery &
+About 1.4 fewer hours a week in email; no measurable change in meetings or documents.
+Access is not adoption \\
+UK government trial (2025) & Cross-government, no control group & Users reported saving 26
+minutes a day; how the time was spent could not be identified \\
+Department for Business and Trade (2025) & Single department, small samples & Users
+reported time savings, but ``we did not find robust evidence to suggest that time
+savings are leading to improved productivity\idx{Productivity}'' \\
+IKEA\idx{IKEA} voicebot A/B (Dec 2026) & Two weeks in production, three markets, flow-based
+versus agentic & Containment up 148\%; repeat contacts within 30 minutes up 20\%;
+median interaction length up 67\%; backend response time up 110\%; model cost per
+conversation 1.8 times higher \\
+\bottomrule
+\end{tabularx}
+\caption{Field studies that measured work rather than opinion. Each carries a limit;
+the limit is part of the result.}
+\label{tab:field}
+\end{table}
+
+The table's first two rows are a masterclass in why the design matters. METR's 2025
+trial found that experienced developers took 19 per cent longer with AI while believing
+they had been faster \src{12}. The 2026 replication changed the design because 30 to
+50 per cent of developers declined to submit some tasks, and the raw estimates moved:
+18 per cent faster for returning developers and 4 per cent for new ones, with wide
+intervals \src{13}. A single study would have been reported as a verdict. Two studies,
+read together, say the effect depends on who is measured, which tasks are submitted,
+and how the time is counted. All three are choices that a business case has to make
+explicitly.
+
+The NBER study of support agents is the most useful positive result because it is
+large and it identifies where the gain sits. Across 5,172 agents, the assistant raised
+issues resolved per hour by 15 per cent on average and by 34 per cent for novice and
+low-skilled agents, with minimal effect for experienced agents \src{14}. The working
+paper reported 14 per cent with 5,179 agents in 2023; the published version reports 15
+per cent with 5,172. The difference is small and worth recording: a number that moves
+between versions is a reminder that the denominator is a sample, not a law.
+
+The laboratory result of Peng et al., 55.8 per cent faster on an HTTP server task
+\src{15}, sits beside these field results as a warning. Laboratory speed-ups are real
+and they overstate what happens in an ordinary week, where the task has a queue, a
+reviewer and a context. The Microsoft lottery adds the complementary warning: access to
+a tool produced about 1.4 fewer hours a week in email, and no measurable change in
+meetings or documents \src{16}. The two results are not in conflict. One measures a
+structured task in a controlled setting; the other measures a general-purpose tool in
+daily work. A business case that cites the first while promising the second has
+confused the two.
+
+\section{Software delivery: gains that arrive with a verification tax}
+
+Software delivery is the best-instrumented test of AI in knowledge work, because the
+work leaves a record: commits, pull requests, reviews, incidents. The 2024 DORA\idx{DORA} study
+associated a 25 per cent increase in AI adoption with a 7.5 per cent decline in
+documentation quality, about a 1.5 per cent decline in delivery throughput\idx{Throughput} and a 7.2
+per cent decline in stability \src{21}. The 2026 DORA report recasts the mechanism. AI
+amplifies the strengths of high-performing organisations and the dysfunctions of
+struggling ones; the largest returns come from reducing rework; and the path to value
+runs through a J-curve with a verification tax and a productivity dip before gains
+arrive \src{22}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.82in}P{1.32in}Y}
+\toprule
+\thd{Study (date)} & \thd{Design and sample} & \thd{Main result} \\
+\midrule
+Enterprise 2\,$\times$ mandate (Jul 2026) & 802 developers, 196,212 pull requests,
+January 2024 to April 2026 & Throughput reached 2.09 times the pre-mandate baseline\idx{Baseline} in
+the tenth month; about a 12\% lift when a developer began using AI; review load per
+reviewer doubled \\
+DORA 2024 & 25\% increase in AI adoption (associational) & Documentation quality
+$-7.5$\%, delivery throughput $-1.5$\%, stability $-7.2$\% \\
+DORA 2026 & Model of the first year with two ledgers\idx{Ledger} & J-curve, verification tax and
+productivity dip; worked example \$8.4 million investment against \$11.6 million
+return, a 39\% first-year return \\
+\bottomrule
+\end{tabularx}
+\caption{Software-delivery evidence. Output gains shift the bottleneck to review, which
+is a cost line rather than a free good.}
+\label{tab:software}
+\end{table}
+
+The mandate study makes the bottleneck visible at a scale no survey can. Across 802
+developers and 196,212 pull requests, throughput reached 2.09 times the pre-mandate
+baseline in the tenth month; a developer who began using AI produced about a 12 per
+cent lift; and review load per reviewer doubled \src{20}. Automated review overtook
+human review in coverage within months, and the human load still grew. The return was
+real and the constraint moved, from writing code to checking it. A business case that
+counted only the writing would have been right about the output and blind to the cost.
+
+\section{Revenue, quality and the productivity paradox}
+
+The return need not arrive as cost saving. Small sellers given AI tools on one Chinese
+platform raised monthly sales by about 51.6 per cent \src{25}. The gain came through
+revenue rather than cost, which is a reminder that efficiency is the common first
+return, not the only one. On the quality side, a study of United States desk workers
+found that 40 per cent had received AI-generated work that needed redoing in the
+previous month, at just under two hours each time \src{24}. That is the verification
+tax in its most personal form.
+
+A March 2026 NBER working paper based on nearly 750 corporate executives found positive
+labour productivity gains, projected to strengthen in 2026 and largest in high-skill
+services and finance, driven by revenue-based total factor productivity rather than
+capital deepening. The authors also document a productivity paradox: perceived
+productivity gains are larger than measured ones, likely reflecting a delay in revenue
+realisation \src{23}. The paradox is not a mystery. It is what a J-curve looks like
+when the first year is measured by perception and the second by the ledger.
+
+The defensible claim from the field evidence is therefore narrow. AI raises measured
+output in some tasks for some workers, most for less-experienced workers and newer
+work, less in timed measurement than in self-report, and it consumes review capacity\idx{Review capacity}
+at the next step. A business case does not stand on the productivity claim alone; it
+stands on what happens to the saved time after verification.
+
+\begin{keytakeaways}
+\item Self-report is unreliable in both directions; measure elapsed time on real tasks.
+\item Gains concentrate where experience is thin and where the work is new.
+\item The bottleneck moves to review; review is a cost line.
+\item Expect a J-curve, a verification tax and a dip before the gain.
+\item A result can reverse when the design changes; evidence has a shelf life.
+\end{keytakeaways}
+
+The next chapter turns from the field to the survey: what organisations say about
+themselves, on what samples, and what the shares can bear.
+
+\clearpage

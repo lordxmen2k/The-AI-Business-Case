@@ -1,0 +1,30 @@
+{
+  "name": "Service desk assistant, three-year case",
+  "discount_rate": 0.1,
+  "build_cost": 165000,
+  "change_cost": 55000,
+  "annual_subscription": 48000,
+  "years": [
+    {
+      "year": 1,
+      "volume": 52000,
+      "adoption": 0.35,
+      "j_factor": 0.78
+    },
+    {
+      "year": 2,
+      "volume": 60000,
+      "adoption": 0.68,
+      "j_factor": 0.95
+    },
+    {
+      "year": 3,
+      "volume": 64000,
+      "adoption": 0.8,
+      "j_factor": 1.0
+    }
+  ],
+  "baseline_cost_per_case": 9.17,
+  "ai_cost_per_case": 2.14,
+  "salvage_risk_pct": 15
+}

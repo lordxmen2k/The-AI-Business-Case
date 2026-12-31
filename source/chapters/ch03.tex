@@ -1,0 +1,158 @@
+% =====================================================================
+%  Chapter 3 -- The evidence ladder
+% =====================================================================
+\chapter{The Evidence Ladder}
+\label{ch:ladder}
+
+A claim about AI arrives with a method attached, whether or not the paper says so. A
+demonstration is a method. A user survey is a method. A before-and-after dashboard is
+a method, and so is a randomised rollout with a pre-registered outcome. The methods
+differ in what they can support, and the difference is not a matter of taste. It is
+the difference between knowing that something happened and knowing that it happened
+because of the thing you bought.
+
+Nesta's Standards of Evidence offer a five-level ladder\idx{Evidence ladder} that maps the strength of a
+claim to the method that supports it \src{61}. Adapted for AI business cases, the
+ladder is the discipline this book asks of its readers: name the level before the
+number enters the room.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.34in}P{1.10in}P{1.05in}Y}
+\toprule
+\thd{L} & \thd{What it can support} & \thd{Typical method} & \thd{Characteristic weakness} \\
+\midrule
+1 & An opinion or a demonstration & Vendor demo, single-user report, conference
+poll & No baseline\idx{Baseline}, no comparison \\
+2 & A self-reported change & User survey, time diary, satisfaction score & Expectation
+bias; METR's developers believed they were 20\% faster while taking 19\% longer \\
+3 & An observed change without a control & Pre/post metrics, before-and-after
+dashboards & Seasonality, learning curves\idx{Learning curve}, other projects \\
+4 & An observed change against a comparison & Holdout, A/B test, matched sites,
+difference-in-differences\idx{Difference-in-differences} & Spillovers, small samples, insufficient power \\
+5 & Causal attribution\idx{Attribution} under a pre-specified design & Randomised rollout, staged
+rollout with pre-registered outcomes & Cost, limited external validity, ethics of
+withholding \\
+\bottomrule
+\end{tabularx}
+\caption{The evidence ladder adapted from Nesta's Standards of Evidence \src{61}.
+The level is a property of the method, not of the enthusiasm of the presenter.}
+\label{tab:ladder}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_ladder.pdf}
+\caption{The five levels, and the method that reaches each. Most board papers
+labelled return on investment are level 2 claims written in the grammar of level 5.}
+\label{fig:ladder}
+\end{figure}
+
+\section{Self-report is unreliable in both directions}
+
+The cleanest demonstration of why level 2 sits below level 4 is the METR trial. Sixteen
+experienced open-source developers were assigned at random to use or not use an AI
+assistant on 246 real issues in their own repositories. The tasks took 19 per cent
+longer with AI. The developers had expected to be 24 per cent faster and, after the
+trial, still believed they had been about 20 per cent faster \src{12}. A survey of the
+same developers would have reported a substantial productivity\idx{Productivity} gain. The measurement
+reported a loss.
+
+The UK government's cross-government Copilot trial, with no control group, found users
+reporting that they saved 26 minutes a day; the evaluation could not identify how the
+time was spent \src{17}. The Department for Business and Trade's evaluation found that
+users reported time savings but that it had ``not found robust evidence to suggest
+that time savings are leading to improved productivity'' \src{18}. Those two studies
+are not failures of the tools. They are accurate descriptions of what a level 2
+design can see: a reported saving, with no path from the saving to an output.
+
+Level 2 claims are legitimate when they are labelled, cheap and lead to a level 4
+test. They become a liability when they are used to justify a multi-year commitment
+or a headcount decision. The test is not whether the users are honest. It is whether
+the design allows their belief to be checked against a comparison.
+
+\section{What each level can bear}
+
+A level 1 claim is a demonstration or an opinion. It can open a conversation and it
+can identify a candidate process. It cannot support a budget. The 95 per cent figure
+of the previous chapter is a level 1 signal from a small sample, quoted as a level 5
+fact.
+
+A level 2 claim is a self-reported change. It can support a small, capped pilot\idx{Pilot} whose
+purpose is to buy information, and it can support a hypothesis about where the effect
+will show up. It cannot support a scale decision, because the expectation effect is
+large and, as METR shows, it runs in both directions.
+
+A level 3 claim is an observed change without a control. It is stronger than a survey
+because it measures something rather than asking about it, and it is still vulnerable
+to seasonality, learning curves and other projects launched at the same time. A
+level 3 result is a reason to design a level 4 test, not a reason to claim attribution.
+
+A level 4 claim compares the treated unit with a comparison unit: a holdout\idx{Holdout}, a matched
+set of sites, an A/B test, or a difference-in-differences panel. It supports a rollout
+decision if the comparison is credible, the sample is large enough and spillovers are
+bounded. It is where most business cases should aim to be.
+
+A level 5 claim uses a pre-specified design: the primary outcome, the comparison, the
+horizon and the analysis are fixed before the data arrives, and the rollout is
+randomised or staged in a way that makes the counterfactual\idx{Counterfactual} explicit. It supports the
+strongest statement, and it costs the most: a control group means someone is
+withholding something that might help, and the ethics and the politics of that have to
+be managed.
+
+\begin{keybox}{The board-paper test}
+\small
+For every number in a paper, write three words beside it: the level, the comparison,
+and the date. If any of the three is missing, the number is a hypothesis, not a
+finding. A paper that cannot name the level of its central claim is not yet a paper;
+it is a proposal to write one.
+\end{keybox}
+
+\section{Why a ladder and not a single standard}
+
+A 2026 perspective paper from the Causal Inference and Digital Experimentation
+Roundtable makes a point that the ladder is designed to capture. AI expands an
+organisation's capacity to produce and analyse data without automatically producing
+better decisions; the scarce resource becomes the assessment of credibility,
+importance and generalisability of evidence. The paper recommends combining
+experimental, observational and synthetic\idx{Synthetic data} evidence rather than relying on any single
+kind \src{60}.
+
+That is the right posture for a decision-maker. The randomised trial tells you whether
+the effect is real in the population tested. The observational panel tells you whether
+it survives in the ordinary operations of the firm. The synthetic or simulated case
+tells you what the decision looks like under a distribution of assumptions. No one of
+the three is sufficient; together they support a claim that none can carry alone.
+
+The ladder does not say that only level 5 counts. It says that the level has to match
+the commitment. A level 2 test can be the right first step for a small pilot with a
+stop date. A level 5 design is the right step for a multi-year reorganisation. The
+mistake is to take the evidence of the first step and spend it on the second.
+
+\section{The four rules of the ladder}
+
+\begin{enumerate}
+\item \textbf{Name the level in the paper.} ``Users report saving 26 minutes a day
+(level 2, no control)'' is a stronger sentence than a currency figure derived from it.
+\item \textbf{Match the level to the cheque.} A pilot can be run on level 2 evidence;
+a scale decision should not be.
+\item \textbf{Pre-specify before the data.} The primary outcome, the horizon, the
+comparison and the analysis are written down before the first case is assigned
+(Chapter 10).
+\item \textbf{Keep the conflicts.} Where two sources disagree, record both and say
+why they might disagree. The conflicts in this evidence base are listed in Chapter 2
+and again in the appendix.
+\end{enumerate}
+
+\begin{takeaway}{The level is the claim}
+A level 5 result on a narrow task is worth more than a level 2 result on a company-
+wide transformation. The question is never ``does AI work?'' It is ``what does this
+method support, for this outcome, on this population, at this level?''
+\end{takeaway}
+
+The next part takes the first of the three questions and builds the cost side in full.
+The claim that a token\idx{Token} is the cost is level 1 thinking about a five-line ledger\idx{Ledger}. The
+five lines are the subject of Chapter 4.
+
+\clearpage

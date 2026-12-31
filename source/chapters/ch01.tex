@@ -1,0 +1,184 @@
+% =====================================================================
+%  Chapter 1 -- Part I
+% =====================================================================
+\renewcommand{\partimage}{../figures/plates/plate_office.jpg}
+\renewcommand{\partintro}{The first week of any AI conversation produces a flood of numbers without denominators. This part slows down long enough to ask what the numbers measure, where they come from, and what would have to be true for them to justify a signature.}
+\clearpage
+\part{The Question}
+
+\chapter{Is the Juice Worth the Squeeze}
+\label{ch:question}
+
+The board paper\idx{Board paper} arrives on the fourth quarter of the year and says two things at once. It
+says that 95 per cent of AI projects fail, and it asks for a further \$4 million to
+expand the one that has not. Both sentences may be true. Neither is a business case.
+The first is a claim about a population that was never measured; the second is an
+option on a future that has not been priced. The meeting will end with a decision
+anyway, because the money has been spent and the contracts renew in March.
+
+That is the situation this book is written for. Not the demonstration, which is easy
+to arrange, and not the technology review, which is interesting but does not sign a
+cheque. The situation is the signature: a person, a budget, a date, and a claim that
+the money will come back in a form the finance function recognises.
+
+\section{The question at the end of the meeting}
+
+The question is old and blunt. Is the juice worth the squeeze? The idiom is useful
+because it accepts that both sides exist. The fruit has juice and the fruit has rind;
+the work of getting one out of the other is real cost. An AI business case that only
+counts the juice is an advertisement. One that only counts the rind is a veto. The
+job of the people in the room is to weigh both, with the arithmetic on the table.
+
+For most of the last decade the weighing was done by analogy. A company adopted a
+general-purpose technology, saw productivity\idx{Productivity} in the aggregate statistics after some
+years, and inferred that its own project would follow. The analogy was comforting and
+it was not evidence. The 2026 record is the first large enough record to replace it
+with something closer to measurement: ten major surveys, nine field studies and
+randomised trials, company filings, standards documents and dated price lists
+\src{11}. The record is thinner than the vendors say and much richer than the
+sceptics allow.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{1.15in}YP{0.62in}}
+\toprule
+\thd{Question} & \thd{What answers it} & \thd{Where} \\
+\midrule
+What did it cost? & A request-level ledger\idx{Ledger}, priced at the model's list rate, plus
+review, integration, change and a contingency. & Part II \\
+What came back? & The measured effect against a comparison, and the conversion of that
+effect into a budget or revenue line. & Parts III--IV \\
+Would we do it again? & A cash profile, a hurdle\idx{Hurdle rate}-rate test, a stated level of evidence,
+and a stop clause\idx{Stop clause} with a date. & Parts V--VII \\
+\bottomrule
+\end{tabularx}
+\caption{The three questions a business case has to answer. Each has a different
+evidence base; none is answered by a satisfaction score.}
+\label{tab:threequestions}
+\end{table}
+
+\section{Why the usual answers fail}
+
+Four failures recur in the board papers of 2026, and each is a measurement failure
+before it is a technology failure.
+
+The first is the missing denominator. A failure rate, a return on investment, a
+productivity gain: each is a ratio, and a ratio without its bottom is a mood. The
+\emph{95 per cent} figure that opens so many papers comes from 52 structured
+interviews, 153 survey responses at four conferences, and a review of more than 300
+publicly disclosed initiatives. The same report calls itself preliminary and states
+that its percentages reflect that small sample \src{26}\src{27}. It is a useful
+signal about a class of failure; it is not a population estimate, and it does not
+deserve to be quoted to a board as one.
+
+The second is the seat count as an adoption measure. A licence sold is not a workflow
+changed. The Microsoft trial that allocated licences by lottery to 7,137 workers in
+66 firms found about 1.4 fewer hours a week in email and no measurable change in
+meetings or documents \src{16}. The authors' conclusion is the right one: access is not
+adoption. A business case built on seats is a procurement plan with a forecast attached.
+
+The third is the conversion of time into money by assumption. A survey that reports
+saved time, multiplied by a loaded hourly rate, becomes a currency figure with no
+cash behind it. The Tokenomics\idx{Tokenomics} Foundation's rule is exact: time saved that is not
+redeployed nets to zero \src{62}. The gap between observed time and booked cash is
+the subject of Chapter 9 and of a script in the workbook.
+
+The fourth is the hurdle that does not match the benefit stream. A pilot\idx{Pilot} designed to
+satisfy a twelve-month payback\idx{Payback} and a benefit stream that arrives in year three are the
+same project described in two documents. Forrester reports that 45 per cent of AI
+decision-makers require a positive return within a year \src{7}; Deloitte's evidence
+puts typical payback at two to four years, with 6 per cent of organisations reporting
+payback within a year \src{33}. One of those numbers is a criterion and the other is a
+forecast; the business case has to put them on the same page.
+
+\section{What this book measures}
+
+Five quantities carry the argument.
+
+\textbf{The baseline\idx{Baseline}} is the cost of the outcome before the system existed, measured
+on the same definition of success that will later be used. It is the one number that
+cannot be recovered after launch; every later comparison inherits whatever was
+recorded before it.
+
+\textbf{The cost per successful outcome\idx{Cost per successful outcome}} is total cost divided by outcomes that meet
+the definition. Total cost includes model consumption, human review and rework, the
+platform and integration, the change programme and a contingency. Failed cases add
+their cost to the successes until the failure rate is counted, which is why the
+numerator cannot be the invoice alone.
+
+\textbf{The counterfactual\idx{Counterfactual}} is what would have happened without the system: a held-out
+arm, a matched set of sites, a difference-in-differences\idx{Difference-in-differences} estimate, or at the weakest a
+pre-trend\idx{Pre-trend}. It is the difference between a measurement and a story about a measurement.
+
+\textbf{The conversion} is the path from an observed saving to a booked one. Time
+saved must be net of verification and rework, then actually redeployed or removed from
+a budget, then booked at the organisation's own rate. The workbook prints each step
+separately.
+
+\textbf{The exit} is the price of getting out. A commitment to an interface, a
+data pipeline or a workflow that the supplier can retire is not reversible at zero
+cost. If the exit is not priced, the project has an unstated option written by
+somebody else.
+
+\begin{takeaway}{The one test}
+A business case is not a prediction that the technology will work. It is a claim that,
+against a stated comparison and at a stated level of evidence, the full cost of a
+successful outcome falls and the saving reaches a ledger before the commitment becomes
+irreversible.
+\end{takeaway}
+
+\section{The argument in one page}
+
+The evidence base supports four conclusions, each narrower than the headline and
+stronger than the dismissal.
+
+Financial returns are real but concentrated. Across independent samples in the United
+States, Europe and China, the share of organisations able to point to a financial
+result runs from about 5 per cent to 28 per cent; in several surveys the share of
+leaders reporting significant value is in single digits \src{1}\src{3}\src{4}\src{5}.
+Most organisations report task-level gains of some kind. A minority can trace them to
+a financial result, and that minority is where the case has to be made.
+
+Cost is mostly not the token\idx{Token}. List prices for model output fell by roughly half every
+few quarters; the cost of reaching a fixed benchmark score fell about 47 per cent per
+quarter since 2023 \src{37}. Enterprise spend rose anyway, to an estimated \$177
+billion in the United States in 2026 from \$33 billion in 2025 \src{39}. The money
+went into the layer around the model: review, integration, data, change, and the
+volume consumed at the frontier end. In the workbook of Chapter 6, tokens are 0.3 per
+cent of run cost for short invoice queries and 12.9 per cent for long-context contract
+review; human review is the rest.
+
+Measurement is the binding constraint. Accenture reports that only 35 per cent of
+organisations can calculate cost per business outcome even for their single largest
+use case, that 59 per cent work from directional estimates, and that only 7 per cent
+use chargeback for AI costs \src{40}. KPMG finds 12 per cent consistently assess AI
+value against cost across the organisation \src{57}. The missing capability is not a
+model; it is a ledger.
+
+The macro question is unresolved, and it does not change the rule. Whether the
+hyperscaler buildout pays for itself is the largest capital question of the decade;
+Chapter 18 sets out both sides. For a single firm the rule is the same in either
+scenario: short payback windows, staged gates, portable data, contracts with exit
+clauses, and no multi-year commitment to an interface that a supplier can retire.
+
+\begin{keytakeaways}
+\item A ratio without a denominator is a mood; the first job is to find the bottom.
+\item Cost is mostly review, integration and change, not the token.
+\item A saved hour becomes money only when it is converted; print the conversion.
+\item The business case is a claim at a named level of evidence, with a comparison and
+an exit.
+\end{keytakeaways}
+
+\section{What follows}
+
+Part II builds the cost side from list price to the five lines of total cost. Part III
+sets out the return evidence, field studies first and surveys second, and then the
+conversion. Part IV is the handbook: baselines, holdouts, difference-in-differences,
+the two ledgers and the seven scripts. Part V turns the evidence into six gates\idx{Six gates}, the
+build-or-buy choice, and the board paper with a stop clause. Part VI holds the cases
+and the capital cycle. Part VII works one case from baseline to signature with the
+scripts run in front of the reader. The appendices reprint the remaining code, the
+dated price table and the evidence ledger.
+
+\clearpage

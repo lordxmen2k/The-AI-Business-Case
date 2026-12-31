@@ -1,0 +1,133 @@
+% =====================================================================
+%  Chapter 15 -- Build, buy or share
+% =====================================================================
+\chapter{Build, Buy, or Share}
+\label{ch:buildbuy}
+
+The build-versus-buy question changed character in 2026. Agentic coding tools made it
+possible for a small team to build a workflow that would have required a vendor\idx{Vendor} a year
+earlier. McKinsey reports that 32 per cent of respondents said their organisation had
+decided against buying at least one software product or feature because it could build
+it with agentic coding tools \src{1}. Against that, the NANDA\idx{MIT NANDA} report found that tools
+bought from specialist vendors reached deployment about twice as often as internal
+builds \src{26}\src{27}, and a December 2026 simulation of 12 independently developed
+in-house agent services against a commercial platform found that platform delivery
+still required about 44 per cent of the in-house person-days, produced a mean economic
+advantage of \$2.04 million and ranked better in 74 per cent of paired draws, with a
+5th to 95th percentile interval from -\$3.33 million to +\$7.14 million. The ranking
+reversed if the value of freed capacity was discounted or the platform had integration
+gaps \src{42}.
+
+The honest conclusion is that the decision is not settled by price. It turns on
+whether the workflow is differentiating, whether the data is yours, whether you can
+evaluate and maintain what you build, how long the asset will be useful relative to
+the model cycle, and what it costs to exit.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.86in}P{1.48in}Y}
+\toprule
+\thd{Condition} & \thd{Test question} & \thd{If yes, build; if no, buy or share} \\
+\midrule
+Differentiating workflow & Does the workflow create an advantage a competitor cannot buy
+from the same vendor? & Build only where the answer is yes; otherwise a vendor's
+roadmap is cheaper \\
+Data ownership & Is the training and outcome data yours to use, keep and export? & Build
+where the data is proprietary and the vendor cannot see it; buy where data is public
+\\
+Evaluation capability & Can you define success, label cases and measure the outcome
+without the vendor? & Build requires the capability; without it, buy the evaluation
+with the product \\
+Asset life & Will the workflow still be useful in two model cycles? & Build where the
+workflow outlives the model; buy where the interface will be remade \\
+Exit cost & Can you leave, take the data and run the workflow elsewhere? & Price the
+exit before signing either way; a cheap build with a locked-in model is not cheap
+\\
+\bottomrule
+\end{tabularx}
+\caption{Five conditions for build. The rule is to build where all five hold, to buy
+where they do not, and to price the exit in both cases.}
+\label{tab:buildbuy}
+\end{table}
+
+\section{What the evidence says on each side}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.86in}YP{0.58in}}
+\toprule
+\thd{Finding} & \thd{What it measures} & \thd{Source} \\
+\midrule
+32\% decided against buying at least one product or feature because they could build
+it & Self-reported organisational decision; not a cost comparison & \src{1} \\
+Vendor tools reached deployment about twice as often as internal builds & Deployment
+rate; selection and support differ & \src{26} \\
+Platform delivery still required 44\% of in-house person-days & The build does not
+disappear; it moves to integration & \src{42} \\
+Simulated platform advantage \$2.04 million, better in 74\% of paired draws, interval
+-\$3.33m to +\$7.14m & A simulation of 12 projects; the interval is the result
+& \src{42} \\
+Ranking reverses if freed capacity is discounted or integration gaps exist & The
+value of an internal team's time is the swing factor & \src{42} \\
+\bottomrule
+\end{tabularx}
+\caption{Evidence on build versus buy. Neither side wins on price; the conditions and
+the interval decide.}
+\label{tab:buildbuyevidence}
+\end{table}
+
+The 32 per cent finding is usually quoted as a victory for build. It is a statement
+about decisions, not about outcomes. The same survey year reports organisations
+struggling to convert AI investment into financial results; a decision to build is
+not a result. The NANDA deployment finding is the counterweight: internal builds
+reach deployment less often, in that sample, because they depend on a team that also
+has a day job. The simulation supplies the most useful framing: the mean advantage is
+large, the interval crosses zero at its lower end, and the ranking reverses when the
+freed capacity is given a price. That is as close to a rule as the evidence gets.
+
+\section{Share: the third option}
+
+Between build and buy sits share. A shared service, a platform team, a consortium, or
+an open-weight model deployed on common infrastructure lets several business units
+share the fixed cost without turning every workflow into a vendor contract. The
+question for share is the same as for build: does the shared unit have an owner, an
+evaluation, a budget and an exit? A shared service without an owner becomes a queue;
+a shared model without an evaluation becomes a rumour.
+
+For most organisations the practical pattern is a small number of builds where the
+five conditions hold, a larger number of buys where they do not, and a platform that
+makes both cheaper to integrate. The pattern matters less than the priced exit. A
+build that cannot be maintained is a buy with a hidden subscription; a buy that cannot
+export its data is a build you will pay for twice.
+
+\section{Terms that price the exit}
+
+\begin{keybox}{Ten clauses that matter}
+\small
+\begin{enumerate}
+\item Data export in an open format, on request, within a stated time.
+\item Termination for convenience with a stated notice and fee.
+\item No multi-year commitment to a model version or interface that can be retired.
+\item Price schedule with a cap on increases and notice of changes.
+\item Model and prompt portability: the workflow can move to another provider.
+\item Audit rights and access to logs, including request-level cost records.
+\item Data use limits: no training on our data without written instruction.
+\item Service levels with remedies, and security incident notification.
+\item Exit assistance, including knowledge transfer and data deletion.
+\item A defined transition period and price at the end of the term.
+\end{enumerate}
+\end{keybox}
+
+The buyer who asks for these terms will sometimes lose the deal to a competitor who
+did not. That is the price of reversibility, and it belongs in the investment ledger\idx{Ledger}
+of Chapter 11 as a line, not in the fine print as a hope.
+
+\begin{takeaway}{Build where it differentiates; buy where it does not}
+The build-or-buy decision is not a statement about engineering capability. It is a
+statement about where the workflow creates advantage, whether the data is yours, and
+whether you can leave. Answer those three and the price has a context.
+\end{takeaway}
+
+\clearpage

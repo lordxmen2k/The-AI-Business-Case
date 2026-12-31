@@ -1,0 +1,17 @@
+HOLDOUT READ  (experiment.csv, six weeks, fixed horizon)
+================================================================
+arm        cases  resolved    rate  mean handle min
+---------  -----  --------  ------  ---------------
+control     2628      1948  74.12%            13.54
+treatment   2628      2111  80.33%            12.55
+----------------------------------------------------------------
+  lift +6.20 points   SE 1.15 pts   z 5.38   two-sided p 0.0000
+  95% interval  [+3.94, +8.46] points
+  minimum detectable effect (80% power) +3.23 points
+----------------------------------------------------------------
+  handle time -0.99 min (SE 0.16)  95% interval [-1.31, -0.67]
+----------------------------------------------------------------
+  READ: CONTINUE: the lift is positive with a lower bound above zero.
+  LIMIT: fixed horizon, two arms, same case mix; it cannot price
+  the platform or the change cost, and it says nothing about year 2.
+================================================================

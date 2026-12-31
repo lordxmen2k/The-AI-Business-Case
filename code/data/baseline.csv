@@ -1,0 +1,6 @@
+workflow,manual_minutes,loaded_rate_per_hour,manual_success_rate
+ticket_triage,11.0,62.0,0.86
+contract_review,45.0,95.0,0.91
+report_draft,60.0,88.0,0.88
+code_review,25.0,110.0,0.93
+invoice_query,9.0,55.0,0.9

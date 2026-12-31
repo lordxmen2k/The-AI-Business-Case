@@ -1,0 +1,106 @@
+% =====================================================================
+%  Appendix B -- Price tables and dates
+% =====================================================================
+\chapter{Price Tables and Dates}
+\label{app:prices}
+
+A price in this book is a dated observation, not a constant. The table below records
+the list prices used by the workbook on 31 December 2026, the public price points
+cited in the text, and the standards documents that govern how cost is recorded.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{P{0.95in}rrrr}
+\toprule
+\thd{Workbook tier} & \thd{Input} & \thd{Output} & \thd{Cached input} & \thd{Output/input} \\
+\midrule
+frontier-a & \$5.00 & \$30.00 & \$0.50 & 6.0$\times$ \\
+frontier-b & \$3.00 & \$15.00 & \$0.30 & 5.0$\times$ \\
+mid-c & \$1.00 & \$5.00 & \$0.10 & 5.0$\times$ \\
+light-d & \$0.20 & \$1.25 & \$0.02 & 6.3$\times$ \\
+\bottomrule
+\end{tabularx}
+\caption{The list-price profile in the workbook price file, as of 31 December 2026.
+US dollars per million tokens. Illustrative, not a quote.}
+\label{tab:priceprofile}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.80in}P{1.10in}Y}
+\toprule
+\thd{Date} & \thd{Price point or rule} & \thd{Source and note} \\
+\midrule
+Jan--Nov 2026 & Output list range \$0.50--\$50 per million tokens on Anthropic's list
+& \src{34}; range across models, read at the evidence date \\
+2026 & Gemini list range \$2.50--\$9 per million; one model \$3.75 to \$7.50 on 1
+January 2027 & \src{35}; a scheduled increase, not a forecast \\
+Jul 2026 & Frontier model \$5 input / \$30 output; lightweight \$0.20 / \$1.25 per
+million & \src{36}; McKinsey agent economics guide \\
+2026 & Cost of a fixed benchmark score falls about 47\% per quarter since 2023 &
+\src{37}; Epoch AI estimate via State of AI Report 2026 \\
+Mar 2026 & Provider inference cost for a 1-trillion-parameter model over 90\% lower by
+2030 than 2025 & \src{38}; Gartner prediction; savings not fully passed on \\
+2026 & Claude Code about \$13 per developer active day; \$150--\$250 per month; 90\%
+of users below \$30 a day & \src{48}; vendor documentation \\
+Jun 2026 & GitHub Copilot moves to usage-based billing; included credits \$19 Business,
+\$39 Enterprise & \src{44}; effective 1 June 2026 \\
+Jun 2026 & Cursor Teams premium seat: 5 times included usage at 3 times the price &
+\src{45}; list, June 2026 \\
+\bottomrule
+\end{tabularx}
+\caption{Public price points cited in the text, with dates and caveats. Prices are observations, not a schedule.}
+\label{tab:pricedates}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{P{0.80in}P{1.10in}Y}
+\toprule
+\thd{Date} & \thd{Price point or rule} & \thd{Source and note} \\
+\midrule
+FY27 Q3 & Microsoft 365 Copilot usage-based billing by default for new Business
+subscriptions; default limit 4,000 credits per user per month & \src{46}; announced,
+not yet general at the evidence date \\
+Jun 2026 & FOCUS 1.4 ratified: invoice detail and reconciliation datasets & \src{54};
+FinOps Foundation \\
+3 Dec 2026 & FOCUS 1.5 ratified: model and token attributes as recommended SKU price
+detail; requester attribution & \src{55}; no model or token columns in the core cost and
+usage dataset \\
+2026 & OpenTelemetry \file{gen_ai.client.token.usage} and \file{gen_ai.token.type} &
+\src{64}; semantic conventions for application telemetry \\
+\bottomrule
+\end{tabularx}
+\caption{Billing rules and standards cited in the text, with dates.}
+\label{tab:billingrules}
+\end{table}
+
+\section{Reading a price table}
+
+Three cautions apply to every row above. First, a range across models is not a price:
+the \$0.50 to \$50 range on one list covers an inexpensive model and an expensive one,
+and a business case names the model tier it assumes. Second, input and output prices
+differ by a factor of five or six; a workflow that generates long outputs is not priced
+like one that reads long inputs, and cached input is cheaper again. Third, list price
+is not the contract price. Volume, term, committed spend and model version all change
+the invoice; the workbook uses list prices because they are public and dated.
+
+\section{Refreshing the numbers}
+
+The price profile is one file, \file{code/data/prices.json}. To refresh it, replace the
+file with the current list rates, run \file{unit_cost.py}, and compare the new ledger
+with the printed transcript. The text of this book quotes the 31 December 2026 profile;
+a later printing should record the date of its refresh in the colophon and in the
+copyright page, so that a reader can see which prices sat behind which page.
+
+The same rule applies to the survey editions and the forecasts. The evidence register
+behind this book is dated 31 December 2026; the two Gartner predictions cited here
+carry expiry dates at the end of 2027 \src{29}\src{30}; FOCUS 1.5 may be superseded by
+1.6 before a second printing; and the survey editions from McKinsey, Deloitte, PwC and
+BCG will be replaced in the first half of 2027. A book that dates its numbers can be
+checked; a book that does not can only be believed.
+
+\clearpage
